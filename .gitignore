@@ -1,0 +1,10 @@
+node_modules
+dist
+.next
+tsconfig.tsbuildinfo
+data/bookings.json
+.env
+.env.local
+.DS_Store
+*.local
+.vite
