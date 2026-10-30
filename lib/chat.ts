@@ -114,13 +114,13 @@ export function reply(
     });
   }
 
-  const bookingWords = /book|reserv|table|seating|hold|मेज|टेबल|बुकिंग|बुक|ਮੇਜ਼|ਟੇਬਲ|ਬੁੱਕ/i.test(text);
+  const bookingWords = /book|reserv|table|seating|hold|\bgroup\b|मेज|टेबल|बुकिंग|बुक|ਮੇਜ਼|ਟੇਬਲ|ਬੁੱਕ/i.test(text);
   const party = parseParty(text);
   if (party !== null && party > rules.maxParty) return say(language, source.notes.largeParty);
   const when = parseWhen(lower, text, clock.date);
   const clockHit = parseClock(text, source);
 
-  if (bookingWords || (party && (when || clockHit))) {
+  if (bookingWords || (party && (when || clockHit)) || (when && clockHit)) {
     return answerBooking(language, clock, bookings, rules, source, party, when, clockHit);
   }
 
@@ -128,7 +128,7 @@ export function reply(
     return say(language, hoursCopy(source, /monday|सोमवार|ਸੋਮਵਾਰ/i.test(text)));
   }
 
-  if (/where|address|location|map|parking|wifi|wi-fi|dog|payment|upi|chair|kid|cake|phone|number|call|कहाँ|कहां|पता|पार्किंग|कुत्त|फ़ोन|फोन|नंबर|ਫ਼ੋਨ|ਫੋਨ|ਨੰਬਰ|ਕਿੱਥੇ|ਪਤਾ|ਪਾਰਕਿੰਗ/i.test(text)) {
+  if (/where|address|location|map|parking|wifi|wi-fi|dog|payment|upi|chair|kid|cake|birthday|केक|ਕੇਕ|बर्थडे|ਬਰਥਡੇ|phone number|phone|call|कहाँ|कहां|पता|पार्किंग|कुत्त|फ़ोन|फोन|नंबर|ਫ਼ੋਨ|ਫੋਨ|ਨੰਬਰ|ਕਿੱਥੇ|ਪਤਾ|ਪਾਰਕਿੰਗ/i.test(text)) {
     return say(language, visitCopy(source, text));
   }
 
@@ -171,9 +171,9 @@ function answerBooking(
   if (!clockHit) missing.push("time");
   if (missing.length > 0) {
     return say(language, {
-      en: `I still need ${missing.map((item) => MISSING[item].en).join(" and ")}. Seatings run through the day, for 1 to ${rules.maxParty} people.`,
-      hi: `मुझे अभी ${missing.map((item) => MISSING[item].hi).join(" और ")} चाहिए। सीटिंग दिन भर होती है, 1 से ${rules.maxParty} लोगों के लिए।`,
-      pa: `ਮੈਨੂੰ ਹਾਲੇ ${missing.map((item) => MISSING[item].pa).join(" ਅਤੇ ")} ਚਾਹੀਦਾ ਹੈ। ਸੀਟਿੰਗ ਦਿਨ ਭਰ ਹੁੰਦੀ ਹੈ, 1 ਤੋਂ ${rules.maxParty} ਲੋਕਾਂ ਲਈ।`,
+      en: `To book, tell me ${missing.map((item) => MISSING[item].en).join(" and ")}. Seatings run from 8:00 am to 8:30 pm, for 1 to ${rules.maxParty} people.`,
+      hi: `बुकिंग के लिए बताइए: ${missing.map((item) => MISSING[item].hi).join(" और ")}? सीटिंग सुबह 8 बजे से शाम 8:30 बजे तक है, 1 से ${rules.maxParty} लोगों के लिए।`,
+      pa: `ਬੁਕਿੰਗ ਲਈ ਦੱਸੋ: ${missing.map((item) => MISSING[item].pa).join(" ਅਤੇ ")}? ਸੀਟਿੰਗ ਸਵੇਰੇ 8 ਵਜੇ ਤੋਂ ਸ਼ਾਮ 8:30 ਵਜੇ ਤੱਕ ਹੈ, 1 ਤੋਂ ${rules.maxParty} ਲੋਕਾਂ ਲਈ।`,
     });
   }
   const time = clockHit && "hhmm" in clockHit ? clockHit.hhmm : "";
@@ -236,7 +236,7 @@ function answerBooking(
 
 const MISSING = {
   party: { en: "how many people", hi: "कितने लोग", pa: "ਕਿੰਨੇ ਲੋਕ" },
-  day: { en: "which day", hi: "कौन सा दिन", pa: "ਕਿਹੜਾ ਦਿਨ" },
+  day: { en: "which day", hi: "कौन-सा दिन", pa: "ਕਿਹੜਾ ਦਿਨ" },
   time: { en: "what time", hi: "कितने बजे", pa: "ਕਿੰਨੇ ਵਜੇ" },
 };
 
@@ -288,18 +288,19 @@ function visitCopy(source: Cafe, text: string): Record<Language, string> {
           ? "payment"
           : /chair|kid|child|बच्च/i.test(text)
             ? "kids"
-            : /cake|birthday|केक|ਕੇਕ/i.test(text)
+            : /cake|birthday|केक|ਕੇਕ|बर्थडे|ਬਰਥਡੇ/i.test(text)
               ? "cakes"
-              : /phone|number|call|फ़ोन|फोन|नंबर|ਫ਼ੋਨ|ਫੋਨ|ਨੰਬਰ/i.test(text)
+              : /phone number|phone|call|फ़ोन|फोन|नंबर|ਫ਼ੋਨ|ਫੋਨ|ਨੰਬਰ/i.test(text)
                 ? "phone"
                 : /group|party|ग्रुप|ਗਰੁੱਪ/i.test(text)
                   ? "largeParty"
                   : "";
   if (key === "phone") {
+    const phone = source.contact.phoneDisplay.replace(/\s*\(sample\)/i, "");
     return {
-      en: `Phone: ${source.contact.phoneDisplay}. This is a sample site.`,
-      hi: `फ़ोन: ${source.contact.phoneDisplay}। यह नमूना साइट है।`,
-      pa: `ਫ਼ੋਨ: ${source.contact.phoneDisplay}। ਇਹ ਨਮੂਨਾ ਸਾਈਟ ਹੈ।`,
+      en: `Phone: ${phone}. This is a sample number.`,
+      hi: `फ़ोन: ${phone}। यह नमूना नंबर है।`,
+      pa: `ਫ਼ੋਨ: ${phone}। ਇਹ ਨਮੂਨਾ ਨੰਬਰ ਹੈ।`,
     };
   }
   if (key && source.notes[key]) return source.notes[key];
@@ -344,7 +345,7 @@ function dietCopy(source: Cafe, text: string, language: Language): Record<Langua
       pa: `ਅੰਡਾ ਇਸ ਵਿੱਚ ਹੈ: ${names(eggs)}।`,
     };
   }
-  if (/mutton|meat|कीमा|ਕੀਮਾ|मटन|माँस|ਮਾਸ|ਮਟਨ/i.test(text)) {
+  if (/mutton|meat|non-veg|कीमा|ਕੀਮਾ|मटन|माँस|नॉन-वेज|नॉनवेज|ਮਾਸ|ਮਟਨ|ਨਾਨ-ਵੈਜ/i.test(text)) {
     const meat = source.menu.filter((item) => item.diet === "meat");
     return {
       en: `The non-vegetarian plate: ${names(meat)}.`,
@@ -414,7 +415,7 @@ function parseParty(text: string): number | null {
   const word = Object.keys(PARTY_WORDS).sort((a, b) => b.length - a.length).join("|");
   const counted = text.match(new RegExp(`(\\d+|${word})\\s*(?:people|guests|pax|of us|लोगों|लोग|ਲੋਕਾਂ|ਲੋਕ)`, "i"));
   const lead = text.match(
-    new RegExp(`(?:table\\s+for|party\\s+of|for|के\\s+लिए|ਲਈ)\\s+(\\d+|${word})(?!\\s*(?::|am|pm|बजे|ਵਜੇ))`, "i"),
+    new RegExp(`(?:table\\s+for|party\\s+of|group\\s+of|for|के\\s+लिए|ਲਈ)\\s+(\\d+|${word})(?!\\s*(?::|am|pm|बजे|ਵਜੇ))`, "i"),
   );
   const raw = (counted?.[1] ?? lead?.[1] ?? "").toLowerCase();
   if (!raw) return null;

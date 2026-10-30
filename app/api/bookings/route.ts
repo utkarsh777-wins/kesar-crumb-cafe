@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   if (!rateLimit(`book:${clientIp(request)}`, 3, 10 * 60_000)) {
-    return NextResponse.json({ reason: "Too many bookings. Wait a minute and try again." }, { status: 429 });
+    return NextResponse.json({ reason: "Too many bookings from this connection. Try again in 10 minutes." }, { status: 429 });
   }
   const body = (await request.json().catch(() => null)) as Partial<BookingRequest> | null;
   const bookingRequest: BookingRequest = {

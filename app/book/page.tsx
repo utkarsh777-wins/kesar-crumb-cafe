@@ -14,7 +14,8 @@ export default function BookPage() {
         <p className="lede">
           {cafe.service.seats} seats on {cafe.location.road} in {cafe.location.city}. You keep the table for{" "}
           {cafe.service.seatingMinutes} minutes, and we hold it for {cafe.service.holdMinutes} after the time you pick.{" "}
-          {cafe.service.closedDay}s are closed.
+          {"We're closed on "}
+          {cafe.service.closedDay}s.
         </p>
       </div>
       <Suspense fallback={<p>Opening the times…</p>}>

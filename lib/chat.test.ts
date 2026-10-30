@@ -113,13 +113,40 @@ describe("indic parsing regressions", () => {
     expect(english.text).toContain("98XXX");
     expect(english.text.toLowerCase()).toContain("sample");
     expect(english.text.toLowerCase()).not.toContain("over 8");
-    expect(answer("फ़ोन नंबर").text).toContain("नमूना साइट");
+    expect(answer("फ़ोन नंबर").text).toContain("नमूना नंबर");
+    expect(answer("फ़ोन नंबर").text).not.toContain("(sample)");
   });
 
   it("does not read दोपहर 2 लोगों as 2 pm", () => {
     const result = answer("कल दोपहर 2 लोगों के लिए टेबल");
     expect(result.href ?? "").not.toContain("time=14:00");
     expect(result.text).toContain("कितने बजे");
+  });
+
+  it("asks for the missing booking detail in natural Hindi and Punjabi", () => {
+    const hindi = answer("कल दोपहर 2 लोगों के लिए टेबल");
+    expect(hindi.text).toContain("बुकिंग के लिए बताइए");
+    expect(hindi.text).toContain("कितने बजे");
+    expect(hindi.text).not.toContain("मुझे अभी");
+    const punjabi = answer("ਕੱਲ੍ਹ 2 ਲੋਕਾਂ ਲਈ ਟੇਬਲ");
+    expect(punjabi.text).toContain("ਬੁਕਿੰਗ ਲਈ ਦੱਸੋ");
+    expect(punjabi.text).toContain("ਕਿੰਨੇ ਵਜੇ");
+  });
+
+  it("answers birthday cake in Hindi and Punjabi from the cake note", () => {
+    expect(answer("बर्थडे केक").text).toContain("बर्थडे केक नहीं");
+    expect(answer("बर्थडे केक").text).not.toContain("मेनू में नहीं");
+    expect(answer("ਕੇਕ").text).toContain("ਕੇਕ");
+    expect(answer("ਕੇਕ").text).not.toContain("ਮੇਨੂ ਵਿੱਚ ਨਹੀਂ");
+  });
+
+  it("starts a booking from tomorrow 7pm and from a group of 6", () => {
+    const tomorrow = answer("tomorrow 7pm");
+    expect(tomorrow.text.toLowerCase()).toContain("how many");
+    expect(tomorrow.text.toLowerCase()).not.toContain("not on our menu");
+    const group = answer("group of 6");
+    expect(group.text.toLowerCase()).toContain("which day");
+    expect(group.text.toLowerCase()).not.toContain("not on our menu");
   });
 
   it("speaks Hindi bookings with a local date, time, and allergen words", () => {

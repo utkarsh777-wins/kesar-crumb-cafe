@@ -356,6 +356,7 @@ legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.6rem; }
   gap: 0.6rem;
   width: min(400px, calc(100vw - 2rem));
 }
+.chat-dock.is-open .chat-launcher { display: none; }
 .chat-launcher {
   background: var(--saffron);
   color: var(--ink);
@@ -431,7 +432,6 @@ legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.6rem; }
     right: 0;
     bottom: 0;
   }
-  .chat-dock.is-open .chat-launcher { display: none; }
   .chat-dock.is-open .chat-panel {
     width: 100%;
     height: 100%;
