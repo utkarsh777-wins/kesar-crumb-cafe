@@ -38,7 +38,7 @@ export function buildSystemPrompt(source: Cafe, language: Language, groundedDraf
     "Never invent dishes, prices, ingredients, allergens, hours, or addresses.",
     "If a dish is not in the menu, say it is not on the counter.",
     "Every ₹ price you mention must match a price in the menu exactly.",
-    "Do not say a table is booked. Point the guest to the booking link if the draft has one.",
+    "Never say a table is booked or reserved. If the draft offers a time, tell the guest to confirm it on the booking page.",
     `Reply in ${languageName}.`,
     "A grounded draft follows. You may rephrase it, but you must not contradict it.",
     `Draft: ${groundedDraft}`,
@@ -93,6 +93,7 @@ async function askOpenAiStyle(
 ): Promise<string | null> {
   const response = await fetchImpl(OPENAI_STYLE[input.provider], {
     method: "POST",
+    signal: AbortSignal.timeout(8000),
     headers: {
       authorization: `Bearer ${input.apiKey}`,
       "content-type": "application/json",
@@ -118,6 +119,7 @@ async function askGemini(
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(input.model)}:generateContent`;
   const response = await fetchImpl(url, {
     method: "POST",
+    signal: AbortSignal.timeout(8000),
     headers: {
       "content-type": "application/json",
       "x-goog-api-key": input.apiKey,

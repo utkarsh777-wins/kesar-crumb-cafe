@@ -32,6 +32,7 @@ npm run build
 | `BOOKINGS_FILE` | Optional path for the local JSON book. Defaults to `data/bookings.json`. |
 | `BOOKINGS_VIEW_SECRET` | Password for `/bookings`. The page stays closed until this is set. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Digits with country code, for example `919876543210`. Adds WhatsApp links. |
+| `NEXT_PUBLIC_SITE_URL` | Public URL of the deployed site, used for link previews. |
 
 Leave `LLM_PROVIDER` as `none` when you have no key. The counter still answers from the menu and the live book, and it will not invent a dish or a price. If a model is configured and its reply mentions a price that is not on the menu, that reply is dropped and the rule-based answer is used instead.
 
@@ -42,7 +43,7 @@ Leave `LLM_PROVIDER` as `none` when you have no key. The counter still answers f
 - Local JSON at `data/bookings.json` (or `BOOKINGS_FILE`). On a read-only disk the adapter falls back to `/tmp/kesar-crumb-bookings.json`.
 - If `BOOKING_WEBHOOK_URL` is set, the same event is POSTed. A failed webhook does not undo the local save.
 
-On Vercel the filesystem is ephemeral, so the JSON file only prevents double-booking on that instance. Use the webhook if you need a copy that outlives the instance.
+On Vercel the filesystem is temporary. A booking saved there can disappear when the instance goes away, so set `BOOKING_WEBHOOK_URL` if the owner needs a copy that lasts. The guest can also send their reference on WhatsApp when `NEXT_PUBLIC_WHATSAPP_NUMBER` is set. There is no email sender.
 
 `/bookings` lists guest rows after the secret matches. Floor holds used for availability are not listed.
 

@@ -136,7 +136,7 @@ export function evaluateBooking(
     return { ok: false, reason: "Use a 10-digit mobile number so we can hold the table." };
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(request.email.trim())) {
-    return { ok: false, reason: "Add an email and we'll send the reference there too." };
+    return { ok: false, reason: "Add an email so we know who the table is for." };
   }
   if (!Number.isInteger(request.party) || request.party < 1 || request.party > rules.maxParty) {
     return { ok: false, reason: `We can seat 1 to ${rules.maxParty}. For a larger party, call the café.` };
@@ -205,37 +205,6 @@ export function cancelBooking(bookings: Booking[], reference: string, phone: str
   }
   if (found.status === "cancelled") return { ok: false, reason: "That table has already been released." };
   return { ok: true, booking: { ...found, status: "cancelled" } };
-}
-
-export function seedBookings(today: string, rules: HouseRules): Booking[] {
-  const seeds: Booking[] = [];
-  let cursor = today;
-  for (let day = 0; day < 18 && seeds.length < 40; day += 1) {
-    if (weekdayIndex(cursor) !== rules.closedWeekday) {
-      seeds.push(floorHold(cursor, "13:00", 2, { two: 1, four: 0, six: 0 }, "a"));
-      seeds.push(floorHold(cursor, "13:00", 2, { two: 1, four: 0, six: 0 }, "b"));
-      seeds.push(floorHold(cursor, "19:00", 2, { two: 1, four: 0, six: 0 }, "c"));
-      seeds.push(floorHold(cursor, "19:00", 4, { two: 0, four: 1, six: 0 }, "d"));
-      seeds.push(floorHold(cursor, "19:30", 2, { two: 1, four: 0, six: 0 }, "e"));
-    }
-    cursor = addDays(cursor, 1);
-  }
-  return seeds;
-}
-
-function floorHold(date: string, time: string, party: number, tables: TableCounts, suffix: string): Booking {
-  return {
-    id: `SEED-${date}-${time}-${suffix}`,
-    name: "Floor hold",
-    phone: "9000000000",
-    email: "floor@kesarandcrumb.example",
-    party,
-    date,
-    time,
-    note: "",
-    tables,
-    status: "confirmed",
-  };
 }
 
 export type SlotView = { time: string; open: boolean; passed: boolean; seatsRemaining: number };

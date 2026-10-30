@@ -23,7 +23,7 @@ export function OpenTicket() {
         {compactClock(cafe.service.open)} – {compactClock(cafe.service.close)}
       </p>
       <p>Last seating {compactClock(cafe.service.lastSeating)}</p>
-      <p>{cafe.service.closedDay} the room is dark.</p>
+      <p>Closed {cafe.service.closedDay}s</p>
     </aside>
   );
 }

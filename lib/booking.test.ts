@@ -77,6 +77,18 @@ describe("confirmBooking", () => {
     expect(normalizePhone("+91 98450 12345")).toBe("9845012345");
   });
 
+  it("refuses a seating that would run past closing", () => {
+    expect(rules.lastSeatingMinutes).toBe(20 * 60 + 30);
+    expect(evaluateBooking([], request({ time: "21:00" }), NOW, rules).ok).toBe(false);
+  });
+
+  it("does not promise to email the reference", () => {
+    const result = evaluateBooking([], request({ email: "not-an-email" }), NOW, rules);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.reason.toLowerCase()).not.toContain("send");
+  });
+
   it("refuses the closed day, a past seating, and a second overlapping hold", () => {
     expect(evaluateBooking([], request({ date: "2026-11-02" }), NOW, rules).ok).toBe(false);
     expect(evaluateBooking([], request({ date: "2026-10-30", time: "09:00" }), NOW, rules).ok).toBe(false);

@@ -57,6 +57,57 @@ describe("counter languages", () => {
 
   it("names Phagwara when asked where the café is", () => {
     expect(answer("where are you?").text).toContain("Phagwara");
-    expect(answer("पता क्या है?").text).toContain("Phagwara");
+    expect(answer("पता क्या है?").text).toContain("फगवाड़ा");
+    expect(answer("पता क्या है?").text).toContain("नमूना पता");
+  });
+});
+
+describe("indic parsing regressions", () => {
+  it("keeps vowel signs so a Hindi dish name is recognised", () => {
+    const result = answer("पिस्ता कूइन-अमान के बारे में बताओ");
+    expect(result.text).toContain("पिस्ता कूइन-अमान");
+    expect(result.text).not.toContain("मेनू में नहीं");
+  });
+
+  it("greets नमस्ते and ਸਤ ਸ੍ਰੀ ਅਕਾਲ instead of missing the menu", () => {
+    expect(answer("नमस्ते").text).toContain("टेबल बुक");
+    expect(answer("नमस्ते").text).not.toContain("मेनू में नहीं");
+    expect(answer("ਸਤ ਸ੍ਰੀ ਅਕਾਲ").text).toContain("ਟੇਬਲ");
+    expect(answer("ਸਤ ਸ੍ਰੀ ਅਕਾਲ").text).not.toContain("ਮੇਨੂ ਵਿੱਚ ਨਹੀਂ");
+  });
+
+  it("reads रात 8:30 as evening and does not turn रात 9:30 into 9:30 am", () => {
+    const evening = answer("table for 2 tomorrow रात 8:30");
+    expect(evening.href).toContain("time=20:30");
+    expect(evening.href).not.toContain("time=08:30");
+    const tooLate = answer("table for 2 tomorrow रात 9:30");
+    expect(tooLate.href ?? "").not.toContain("time=09:30");
+    expect(tooLate.text).not.toMatch(/9:30 am/);
+  });
+
+  it("does not treat 7pm or a friend as a party size", () => {
+    const seven = answer("table for 7pm tomorrow");
+    expect(seven.href ?? "").not.toContain("party=7");
+    expect(seven.text.toLowerCase()).toContain("how many");
+    const friend = answer("coffee for a friend at 8pm");
+    expect(friend.href).toBeUndefined();
+  });
+
+  it("asks groups over 8 to call", () => {
+    const result = answer("table for 10 tomorrow at 7pm");
+    expect(result.href).toBeUndefined();
+    expect(result.text.toLowerCase()).toContain("over 8");
+    expect(answer("कल शाम 7 बजे 10 लोगों के लिए टेबल").text).toContain("8 से");
+  });
+
+  it("speaks Hindi bookings with a local date, time, and allergen words", () => {
+    const booked = answer("कल शाम 7 बजे 2 लोगों के लिए टेबल");
+    expect(booked.text).toContain("शनिवार, 31 अक्टूबर");
+    expect(booked.text).toContain("शाम 7 बजे");
+    expect(booked.text).not.toMatch(/Saturday|\bpm\b/);
+    const pinni = answer("पिन्नी के बारे में बताओ");
+    expect(pinni.text).toContain("मेवे");
+    expect(pinni.text).not.toMatch(/\b(nuts|gluten|dairy)\b/);
+    expect(answer("क्या वीगन है?").text).not.toContain("फ़िल्टर कॉफ़ी");
   });
 });

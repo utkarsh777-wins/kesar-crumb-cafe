@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ reason: "Pick a date." }, { status: 400 });
   }
   const now = kolkataNow();
-  const bookings = await liveBookings(now.date);
+  const bookings = await liveBookings();
   const size = Number.isInteger(party) ? party : 2;
   return NextResponse.json(availabilityFor(bookings, date, size, now, rules));
 }

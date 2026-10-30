@@ -16,8 +16,15 @@ import { cafe } from "@/lib/content";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: `${cafe.name} — bakery café, Phagwara`, template: `%s — ${cafe.name}` },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://kesar-and-crumb.example"),
+  title: { default: `${cafe.name} · bakery café, Phagwara`, template: `%s · ${cafe.name}` },
   description: cafe.hero.lede,
+  openGraph: {
+    title: `${cafe.name} · bakery café, Phagwara`,
+    description: cafe.hero.lede,
+    locale: "en_IN",
+    type: "website",
+  },
   icons: { icon: "/favicon.svg" },
 };
 
@@ -25,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <p className="sample-ribbon">Sample site</p>
         <a className="skip" href="#main">
           Skip to content
         </a>

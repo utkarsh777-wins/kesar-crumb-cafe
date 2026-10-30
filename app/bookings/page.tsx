@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { unlockBookings } from "./actions";
 import { bookingStore } from "@/lib/store";
 import { speakDate, speakTime } from "@/lib/time";
+import { verifyViewToken } from "@/lib/view-token";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Bookings" };
@@ -19,7 +20,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
     );
   }
   const jar = await cookies();
-  if (jar.get("bookings_view")?.value !== secret) {
+  if (!verifyViewToken(secret, jar.get("bookings_view")?.value)) {
     return (
       <section className="shell block">
         <p className="eyebrow">The book</p>

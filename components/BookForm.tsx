@@ -122,7 +122,7 @@ export function BookForm({ whatsappNumber }: { whatsappNumber: string }) {
       return;
     }
     remember(receipts.map((item) => (item.id === payload.booking?.id ? payload.booking : item)));
-    setReleaseMessage(`${payload.booking.id} is released. The table is back on the book.`);
+    setReleaseMessage(`${payload.booking.id} is released. The table is free again.`);
     if (confirmed?.id === payload.booking.id) setConfirmed(null);
   }
 
@@ -140,7 +140,7 @@ export function BookForm({ whatsappNumber }: { whatsappNumber: string }) {
     <>
       {confirmed && (
         <section className="confirmation" role="status">
-          <p className="eyebrow">You’re on the book</p>
+          <p className="eyebrow">Table booked</p>
           <h2>{confirmed.id}</h2>
           <p>
             {speakDate(confirmed.date)} · {speakTime(confirmed.time)} · {confirmed.party}{" "}

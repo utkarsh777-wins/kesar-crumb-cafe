@@ -38,7 +38,7 @@ export function SiteFooter() {
           <p className="brand footer-brand">
             Kesar <em>&</em> Crumb
           </p>
-          <p>{cafe.location.addressLines.join(", ")}</p>
+          <p>{cafe.location.address.en}</p>
         </div>
         <div>
           <p>
@@ -47,9 +47,7 @@ export function SiteFooter() {
           <p>Closed {cafe.service.closedDay}s</p>
         </div>
         <div>
-          <p>
-            <a href={`tel:${cafe.contact.phoneTel}`}>{cafe.contact.phoneDisplay}</a>
-          </p>
+          <p>{cafe.contact.phoneTel ? <a href={`tel:${cafe.contact.phoneTel}`}>{cafe.contact.phoneDisplay}</a> : cafe.contact.phoneDisplay}</p>
           <p>
             <a href={`mailto:${cafe.contact.email}`}>{cafe.contact.email}</a>
           </p>

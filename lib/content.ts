@@ -14,6 +14,8 @@ export type MenuItem = {
   price: number;
   category: string;
   description: string;
+  descriptionHi?: string;
+  descriptionPa?: string;
   diet: Diet;
   tags: string[];
   allergens: string[];
@@ -30,9 +32,7 @@ export type Cafe = {
     region: string;
     landmark: string;
     road: string;
-    addressLines: string[];
-    mapEmbed: string;
-    mapLink: string;
+    address: Localized;
   };
   contact: { phoneDisplay: string; phoneTel: string; email: string };
   service: {
@@ -56,7 +56,7 @@ export function validateCafe(input: unknown): Cafe {
   if (!input || typeof input !== "object") throw new Error("content/cafe.json must be an object");
   const data = input as Cafe;
   if (!data.name?.trim()) throw new Error("content/cafe.json needs a name");
-  if (!data.location?.city || !data.location.region || data.location.addressLines?.length < 1) {
+  if (!data.location?.city || !data.location.region || !data.location.address?.en) {
     throw new Error("content/cafe.json needs a city, region, and address");
   }
   if (!Array.isArray(data.menu) || data.menu.length === 0) throw new Error("content/cafe.json needs a menu");
@@ -74,6 +74,13 @@ export function validateCafe(input: unknown): Cafe {
     throw new Error("content/cafe.json needs a table count");
   }
   if (service.closedWeekday < 0 || service.closedWeekday > 6) throw new Error("closedWeekday must be 0–6");
+  const open = parseMinutes(service.open);
+  const close = parseMinutes(service.close);
+  const last = parseMinutes(service.lastSeating);
+  if (last + service.seatingMinutes > close) {
+    throw new Error("The last seating plus the seating length runs past closing");
+  }
+  if (last < open) throw new Error("The last seating is before opening");
   return data;
 }
 

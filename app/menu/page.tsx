@@ -10,7 +10,7 @@ export default function MenuPage() {
         <p className="eyebrow">The counter</p>
         <h1>What we’re baking and pouring.</h1>
         <p className="lede">
-          Coffee and laminated bakes, plus a few Punjabi plates for the GT Road crowd. Tell the counter about an allergen
+          Coffee and fresh bakes, plus a few Punjabi plates for the GT Road crowd. Tell the counter about an allergen
           and it will name the plates to skip.
         </p>
       </div>

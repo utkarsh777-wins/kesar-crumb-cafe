@@ -41,7 +41,7 @@ export default function HomePage() {
       <section className="shell block">
         <div className="section-head">
           <p className="eyebrow">On the counter</p>
-          <h2>Four things worth the walk.</h2>
+          <h2>Our favourites</h2>
         </div>
         <div className="signature-grid">
           {signatures.map((item) => (
@@ -62,7 +62,7 @@ export default function HomePage() {
           <p>{cafe.story.en}</p>
           <p>
             You have the table for {cafe.service.seatingMinutes} minutes. We hold it for {cafe.service.holdMinutes} minutes
-            after the time on the book.
+            after the time you pick.
           </p>
         </div>
         <ul className="facts">

@@ -8,13 +8,11 @@ export default function VisitPage() {
   return (
     <section className="shell block">
       <div className="section-head">
-        <p className="eyebrow">Find the room</p>
+        <p className="eyebrow">Visit us</p>
         <h1>
           {cafe.location.road}, {cafe.location.city}.
         </h1>
-        <p className="lede">
-          {cafe.location.landmark}. If you can smell cardamom and the university traffic, you’re close.
-        </p>
+        <p className="lede">On {cafe.location.road}, {cafe.location.landmark}.</p>
       </div>
       <div className="visit-grid">
         <div>
@@ -40,7 +38,11 @@ export default function VisitPage() {
             <li>{cafe.notes.largeParty.en}</li>
           </ul>
           <p>
-            <a href={`tel:${cafe.contact.phoneTel}`}>{cafe.contact.phoneDisplay}</a>
+            {cafe.contact.phoneTel ? (
+              <a href={`tel:${cafe.contact.phoneTel}`}>{cafe.contact.phoneDisplay}</a>
+            ) : (
+              <span>{cafe.contact.phoneDisplay}</span>
+            )}
             <span aria-hidden="true"> · </span>
             <a href={`mailto:${cafe.contact.email}`}>{cafe.contact.email}</a>
             {whatsapp && (
@@ -51,13 +53,10 @@ export default function VisitPage() {
             )}
           </p>
         </div>
-        <div className="map-card">
-          <iframe title={`Map of ${cafe.location.city}, ${cafe.location.region}`} src={cafe.location.mapEmbed} loading="lazy" />
-          <p>
-            {cafe.location.addressLines.join(", ")}
-            <br />
-            <a href={cafe.location.mapLink}>Open the map</a>
-          </p>
+        <div className="map-card sample-map">
+          <p className="eyebrow">Sample address</p>
+          <p>{cafe.location.address.en}</p>
+          <p>No map pin. This is not a real café location.</p>
         </div>
       </div>
     </section>

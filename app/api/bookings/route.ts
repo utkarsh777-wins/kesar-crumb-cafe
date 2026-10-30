@@ -2,12 +2,16 @@ import { NextResponse } from "next/server";
 import { confirmBooking, type BookingRequest } from "@/lib/booking";
 import { rules } from "@/lib/content";
 import { liveBookings } from "@/lib/live";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { bookingStore } from "@/lib/store";
 import { kolkataNow } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  if (!rateLimit(`book:${clientIp(request)}`, 10, 60_000)) {
+    return NextResponse.json({ reason: "Too many bookings. Wait a minute and try again." }, { status: 429 });
+  }
   const body = (await request.json().catch(() => null)) as Partial<BookingRequest> | null;
   const bookingRequest: BookingRequest = {
     name: String(body?.name ?? ""),
@@ -19,7 +23,7 @@ export async function POST(request: Request) {
     note: String(body?.note ?? "").slice(0, 280),
   };
   const now = kolkataNow();
-  const existing = await liveBookings(now.date);
+  const existing = await liveBookings();
   const result = confirmBooking(existing, bookingRequest, now, rules);
   if (!result.ok) return NextResponse.json({ reason: result.reason }, { status: 400 });
   const saved = await bookingStore().add(result.booking);
