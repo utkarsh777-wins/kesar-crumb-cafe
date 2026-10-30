@@ -43,7 +43,7 @@ export function MenuBrowser({ menu }: { menu: MenuItem[] }) {
         </label>
       </div>
       <p className="result-count">
-        {dishes.length} {dishes.length === 1 ? "plate" : "plates"}
+        {dishes.length} {dishes.length === 1 ? "item" : "items"}
       </p>
       {dishes.length === 0 ? (
         <p className="empty">Nothing matches that. Try “saffron” or clear the search.</p>
@@ -69,7 +69,7 @@ export function MenuBrowser({ menu }: { menu: MenuItem[] }) {
                 className="text-button"
                 onClick={() => askAboutDish({ en: `Tell me about the ${item.name}`, hi: `${dishName(item, "hi")} के बारे में बताओ`, pa: `${dishName(item, "pa")} ਬਾਰੇ ਦੱਸੋ` })}
               >
-                Ask the counter
+                Ask about this
               </button>
             </article>
           ))}

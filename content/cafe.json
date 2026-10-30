@@ -5,12 +5,12 @@
     "eyebrow": "GT Road · Phagwara · near LPU",
     "title": "Saffron in the crumb.",
     "titleEmphasis": "Coffee that waits for you.",
-    "lede": "A bakery café on GT Road in Phagwara, a short ride from Lovely Professional University. Coffee, fresh bakes, and a few Punjabi plates."
+    "lede": "A bakery café on GT Road in Phagwara, a short ride from Lovely Professional University. Coffee, fresh bakes, and a few Punjabi dishes."
   },
   "story": {
-    "en": "Kesar & Crumb is a small bakery café on GT Road in Phagwara, near Lovely Professional University. Filter coffee, fresh bakes, and a few Punjabi plates. Thirty seats.",
+    "en": "Kesar & Crumb is a small bakery café on GT Road in Phagwara, near Lovely Professional University. Filter coffee, fresh bakes, and a few Punjabi dishes. Thirty seats.",
     "hi": "केसर एंड क्रम्ब, लवली प्रोफेशनल यूनिवर्सिटी के पास, फगवाड़ा के जीटी रोड पर एक छोटा-सा बेकरी कैफ़े है। यहाँ फ़िल्टर कॉफ़ी, बेकरी का सामान और कुछ पंजाबी खाना मिलता है। बैठने के लिए तीस सीटें हैं।",
-    "pa": "ਕੇਸਰ ਐਂਡ ਕ੍ਰੰਬ, ਲਵਲੀ ਪ੍ਰੋਫੈਸ਼ਨਲ ਯੂਨੀਵਰਸਿਟੀ ਦੇ ਨੇੜੇ, ਫਗਵਾੜਾ ਦੀ ਜੀਟੀ ਰੋਡ 'ਤੇ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਬੇਕਰੀ ਕੈਫੇ ਹੈ। ਇੱਥੇ ਫਿਲਟਰ ਕੌਫੀ, ਬੇਕਰੀ ਦਾ ਸਮਾਨ ਅਤੇ ਕੁਝ ਪੰਜਾਬੀ ਖਾਨਾ ਮਿਲਦਾ ਹੈ। ਬੈਠਣ ਲਈ ਤੀਹ ਸੀਟਾਂ ਹਨ।"
+    "pa": "ਕੇਸਰ ਐਂਡ ਕ੍ਰੰਬ, ਲਵਲੀ ਪ੍ਰੋਫੈਸ਼ਨਲ ਯੂਨੀਵਰਸਿਟੀ ਦੇ ਨੇੜੇ, ਫਗਵਾੜਾ ਦੀ ਜੀਟੀ ਰੋਡ 'ਤੇ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਬੇਕਰੀ ਕੈਫੇ ਹੈ। ਇੱਥੇ ਫਿਲਟਰ ਕੌਫੀ, ਬੇਕਰੀ ਦਾ ਸਮਾਨ ਅਤੇ ਕੁਝ ਪੰਜਾਬੀ ਖਾਣਾ ਮਿਲਦਾ ਹੈ। ਬੈਠਣ ਲਈ ਤੀਹ ਸੀਟਾਂ ਹਨ।"
   },
   "location": {
     "city": "Phagwara",
@@ -68,9 +68,9 @@
       "pa": "ਹਾਈ ਚੇਅਰ ਚਾਹੀਦੀ ਹੋਵੇ ਤਾਂ ਬੁਕਿੰਗ ਨੋਟ ਵਿੱਚ ਲਿਖ ਦਿਓ।"
     },
     "cakes": {
-      "en": "A box of pinni needs a day's notice. Add it to the booking note.",
-      "hi": "पिन्नी के डिब्बे के लिए एक दिन पहले बता दें। बुकिंग नोट में लिख दें।",
-      "pa": "ਪਿੰਨੀ ਦੇ ਡੱਬੇ ਲਈ ਇੱਕ ਦਿਨ ਪਹਿਲਾਂ ਦੱਸ ਦਿਓ। ਬੁਕਿੰਗ ਨੋਟ ਵਿੱਚ ਲਿਖ ਦਿਓ।"
+      "en": "We don't make celebration cakes. A box of pinni needs a day's notice; add it to the booking note.",
+      "hi": "हम बर्थडे केक नहीं बनाते। पिन्नी का डिब्बा चाहिए तो एक दिन पहले बुकिंग नोट में लिख दें।",
+      "pa": "ਅਸੀਂ ਬਰਥਡੇ ਕੇਕ ਨਹੀਂ ਬਣਾਉਂਦੇ। ਪਿੰਨੀ ਦਾ ਡੱਬਾ ਚਾਹੀਦਾ ਹੋਵੇ ਤਾਂ ਇੱਕ ਦਿਨ ਪਹਿਲਾਂ ਬੁਕਿੰਗ ਨੋਟ ਵਿੱਚ ਲਿਖ ਦਿਓ।"
     },
     "largeParty": {
       "en": "Call the café for groups over 8.",
@@ -102,8 +102,8 @@
       "price": 140,
       "category": "Bakes",
       "description": "Flaky croissant with butter and a last fold of ghee.",
-      "descriptionHi": "परतदार क्रोसाँ, मक्खन और आखिरी परत घी की।",
-      "descriptionPa": "ਪਰਤਦਾਰ ਕ੍ਰੋਸਾਂ, ਮੱਖਣ ਅਤੇ ਆਖ਼ਰੀ ਪਰਤ ਘਿਓ ਦੀ।",
+      "descriptionHi": "मक्खन और घी वाला परतदार क्रोसाँ।",
+      "descriptionPa": "ਮੱਖਣ ਅਤੇ ਘਿਓ ਵਾਲਾ ਪਰਤਦਾਰ ਕ੍ਰੋਸਾਂ।",
       "diet": "vegetarian",
       "tags": ["butter", "ghee"],
       "allergens": ["gluten", "dairy"]
@@ -189,8 +189,8 @@
       "price": 90,
       "category": "Coffee",
       "description": "Black cold brew sweetened with jaggery. No milk.",
-      "descriptionHi": "काली कोल्ड ब्रू, गुड़ के साथ। दूध नहीं।",
-      "descriptionPa": "ਕਾਲੀ ਕੋਲਡ ਬਰੂ, ਗੁੜ ਨਾਲ। ਦੁੱਧ ਨਹੀਂ।",
+      "descriptionHi": "ब्लैक कोल्ड ब्रू, गुड़ वाली। दूध नहीं।",
+      "descriptionPa": "ਬਲੈਕ ਕੋਲਡ ਬਰੂ, ਗੁੜ ਵਾਲੀ। ਦੁੱਧ ਨਹੀਂ।",
       "diet": "vegetarian",
       "tags": ["coffee", "jaggery", "vegan"],
       "allergens": []
@@ -230,7 +230,7 @@
       "nameHi": "मैंगो शेक",
       "namePa": "ਮੈਂਗੋ ਸ਼ੇਕ",
       "price": 70,
-      "category": "Chai",
+      "category": "Shakes",
       "description": "Mango, milk, and sugar.",
       "descriptionHi": "आम, दूध, और चीनी।",
       "descriptionPa": "ਅੰਬ, ਦੁੱਧ, ਅਤੇ ਖੰਡ।",
@@ -246,8 +246,8 @@
       "price": 70,
       "category": "Chai",
       "description": "Saffron, rose, and cinnamon. No milk. Nuts only if you ask.",
-      "descriptionHi": "केसर, गुलाब, और दालचीनी। दूध नहीं। मेवे तभी जब माँगें।",
-      "descriptionPa": "ਕੇਸਰ, ਗੁਲਾਬ, ਅਤੇ ਦਾਲਚੀਨੀ। ਦੁੱਧ ਨਹੀਂ। ਮੇਵੇ ਤਾਂ ਹੀ ਜੇ ਮੰਗੋ।",
+      "descriptionHi": "केसर, गुलाब, और दालचीनी। दूध नहीं। मेवे चाहिए तो बता दें।",
+      "descriptionPa": "ਕੇਸਰ, ਗੁਲਾਬ, ਅਤੇ ਦਾਲਚੀਨੀ। ਦੁੱਧ ਨਹੀਂ। ਮੇਵੇ ਚਾਹੀਦੇ ਹੋਣ ਤਾਂ ਦੱਸ ਦਿਓ।",
       "diet": "vegetarian",
       "tags": ["saffron", "tea", "vegan"],
       "allergens": []
@@ -273,12 +273,12 @@
       "namePa": "ਆਲੂ ਪੈਟੀ",
       "price": 40,
       "category": "Savoury",
-      "description": "Spiced potato patty in a bun.",
-      "descriptionHi": "मसालेदार आलू की पैटी, बन में।",
-      "descriptionPa": "ਮਸਾਲੇਦਾਰ ਆਲੂ ਦੀ ਪੈਟੀ, ਬਨ ਵਿੱਚ।",
+      "description": "Spiced potato in flaky puff pastry.",
+      "descriptionHi": "मसालेदार आलू, परतदार पफ़ पेस्ट्री में।",
+      "descriptionPa": "ਮਸਾਲੇਦਾਰ ਆਲੂ, ਪਰਤਦਾਰ ਪਫ਼ ਪੇਸਟਰੀ ਵਿੱਚ।",
       "diet": "vegetarian",
-      "tags": ["punjabi", "patty"],
-      "allergens": ["gluten"]
+      "tags": ["patty"],
+      "allergens": ["gluten", "dairy"]
     },
     {
       "id": "veg-momos",
@@ -288,8 +288,8 @@
       "price": 80,
       "category": "Savoury",
       "description": "Steamed vegetable momos with chilli sauce.",
-      "descriptionHi": "उबले वेज मोमो, मिर्च की चटनी के साथ।",
-      "descriptionPa": "ਭਾਫ਼ ਵਿੱਚ ਵੈਜ ਮੋਮੋ, ਮਿਰਚ ਦੀ ਚਟਣੀ ਨਾਲ।",
+      "descriptionHi": "स्टीम्ड वेज मोमो, लाल मिर्च की चटनी के साथ।",
+      "descriptionPa": "ਸਟੀਮ ਕੀਤੇ ਵੈਜ ਮੋਮੋ, ਲਾਲ ਮਿਰਚ ਦੀ ਚਟਣੀ ਨਾਲ।",
       "diet": "vegetarian",
       "tags": ["momos", "spicy"],
       "allergens": ["gluten"]
@@ -302,7 +302,7 @@
       "price": 90,
       "category": "Savoury",
       "description": "Grilled sandwich with cucumber, tomato, and cheese.",
-      "descriptionHi": "ककड़ी, टमाटर और चीज़ का ग्रिल्ड सैंडविच।",
+      "descriptionHi": "खीरा, टमाटर और चीज़ का ग्रिल्ड सैंडविच।",
       "descriptionPa": "ਖੀਰਾ, ਟਮਾਟਰ ਅਤੇ ਚੀਜ਼ ਦਾ ਗ੍ਰਿਲਡ ਸੈਂਡਵਿਚ।",
       "diet": "vegetarian",
       "tags": ["sandwich"],
@@ -387,8 +387,8 @@
       "price": 70,
       "category": "Sweets",
       "description": "Warm semolina, saffron, and ghee. Cashews on the side.",
-      "descriptionHi": "गर्म रवा, केसर और घी। काजू किनारे पर।",
-      "descriptionPa": "ਗਰਮ ਰਵਾ, ਕੇਸਰ ਅਤੇ ਘਿਓ। ਕਾਜੂ ਬਾਹਰ।",
+      "descriptionHi": "गर्म रवा, केसर और घी। काजू अलग से।",
+      "descriptionPa": "ਗਰਮ ਰਵਾ, ਕੇਸਰ ਅਤੇ ਘਿਓ। ਕਾਜੂ ਵੱਖਰੇ।",
       "diet": "vegetarian",
       "tags": ["saffron", "sweet"],
       "allergens": ["gluten", "dairy", "nuts"]

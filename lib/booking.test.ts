@@ -82,6 +82,19 @@ describe("confirmBooking", () => {
     expect(evaluateBooking([], request({ time: "21:00" }), NOW, rules).ok).toBe(false);
   });
 
+  it("allows a booking with no email and still checks a bad one", () => {
+    expect(confirmBooking([], request({ email: "" }), NOW, rules, () => 0).ok).toBe(true);
+    const bad = evaluateBooking([], request({ email: "not-an-email" }), NOW, rules);
+    expect(bad.ok).toBe(false);
+  });
+
+  it("allows one confirmed booking per phone per day", () => {
+    const first = confirmBooking([], request(), NOW, rules, () => 0);
+    if (!first.ok) throw new Error("expected first booking");
+    const later = evaluateBooking([first.booking], request({ time: "12:00" }), NOW, rules);
+    expect(later.ok).toBe(false);
+  });
+
   it("does not promise to email the reference", () => {
     const result = evaluateBooking([], request({ email: "not-an-email" }), NOW, rules);
     expect(result.ok).toBe(false);

@@ -51,7 +51,7 @@ describe("counter languages", () => {
   it("keeps the English booking path and does not invent a missing dish", () => {
     expect(answer("book a table for 2 tomorrow at 7pm").href).toBe("/book?party=2&date=2026-10-31&time=19:00");
     const missing = answer("how much is the truffle pizza?");
-    expect(missing.text.toLowerCase()).toContain("not on the counter");
+    expect(missing.text.toLowerCase()).toContain("not on our menu");
     expect(missing.text).not.toMatch(/₹/);
   });
 
@@ -98,6 +98,28 @@ describe("indic parsing regressions", () => {
     expect(result.href).toBeUndefined();
     expect(result.text.toLowerCase()).toContain("over 8");
     expect(answer("कल शाम 7 बजे 10 लोगों के लिए टेबल").text).toContain("8 से");
+  });
+
+  it("answers Hindi and Punjabi diet words instead of missing the menu", () => {
+    expect(answer("ग्लूटेन").text).not.toContain("मेनू में नहीं");
+    expect(answer("ग्लूटेन").text).toContain("गेहूँ");
+    expect(answer("कुछ वीगन है?").text).not.toContain("मेनू में नहीं");
+    expect(answer("मटन").text).toContain("कीमा");
+    expect(answer("ਗਲੂਟਨ").text).toContain("ਕਣਕ");
+  });
+
+  it("gives the sample phone number instead of the large-group line", () => {
+    const english = answer("what's your phone number");
+    expect(english.text).toContain("98XXX");
+    expect(english.text.toLowerCase()).toContain("sample");
+    expect(english.text.toLowerCase()).not.toContain("over 8");
+    expect(answer("फ़ोन नंबर").text).toContain("नमूना साइट");
+  });
+
+  it("does not read दोपहर 2 लोगों as 2 pm", () => {
+    const result = answer("कल दोपहर 2 लोगों के लिए टेबल");
+    expect(result.href ?? "").not.toContain("time=14:00");
+    expect(result.text).toContain("कितने बजे");
   });
 
   it("speaks Hindi bookings with a local date, time, and allergen words", () => {

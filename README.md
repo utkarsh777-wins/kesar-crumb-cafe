@@ -1,6 +1,6 @@
 # Kesar & Crumb
 
-Bakery café site for Kesar & Crumb on GT Road in Phagwara, near Lovely Professional University. Guests can read the menu, ask the counter in English, Hindi, or Punjabi, and hold a table.
+Bakery café site for Kesar & Crumb on GT Road in Phagwara, near Lovely Professional University. Guests can read the menu, ask in English, Hindi, or Punjabi, and hold a table.
 
 The address, phone, and email in `content/cafe.json` are sample content. The footer says so.
 
@@ -34,7 +34,7 @@ npm run build
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Digits with country code, for example `919876543210`. Adds WhatsApp links. |
 | `NEXT_PUBLIC_SITE_URL` | Public URL of the deployed site, used for link previews. |
 
-Leave `LLM_PROVIDER` as `none` when you have no key. The counter still answers from the menu and the live book, and it will not invent a dish or a price. If a model is configured and its reply mentions a price that is not on the menu, that reply is dropped and the rule-based answer is used instead.
+Leave `LLM_PROVIDER` as `none` when you have no key. The chat still answers from the menu and the saved bookings, and it will not invent a dish or a price. If a model is configured and its reply mentions a price that is not on the menu, that reply is dropped and the rule-based answer is used instead. A booking link is never rewritten by the model.
 
 ## Bookings
 
@@ -80,7 +80,7 @@ Import the GitHub repository. Framework preset is Next.js, so no build command o
 
 ## Rebranding
 
-Edit `content/cafe.json`. That file holds the name, address, hours, floor, notes, and menu, including Hindi and Punjabi dish names. The site and the counter read it at startup. A missing name, a bad price, or a menu item without all three languages fails the build.
+Edit `content/cafe.json`. That file holds the name, address, hours, floor, notes, and menu, including Hindi and Punjabi dish names. The site and the chat read it at startup. A missing name, a bad price, or a menu item without all three languages fails the build.
 
 ## Counter
 

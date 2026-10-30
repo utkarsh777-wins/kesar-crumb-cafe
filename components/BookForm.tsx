@@ -75,7 +75,7 @@ export function BookForm({ whatsappNumber }: { whatsappNumber: string }) {
         setSlots(payload.slots ?? []);
       })
       .catch(() => {
-        if (!ignore) setError("The book didn't load. Try again in a moment.");
+        if (!ignore) setError("The times didn't load. Try again in a moment.");
       });
     return () => {
       ignore = true;
@@ -259,7 +259,7 @@ export function BookForm({ whatsappNumber }: { whatsappNumber: string }) {
           </label>
           <label>
             Email
-            <input value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" inputMode="email" required />
+            <input value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" inputMode="email" placeholder="Optional" />
           </label>
           <label className="wide">
             Note

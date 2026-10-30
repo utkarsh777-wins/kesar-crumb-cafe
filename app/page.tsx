@@ -40,7 +40,7 @@ export default function HomePage() {
       </div>
       <section className="shell block">
         <div className="section-head">
-          <p className="eyebrow">On the counter</p>
+          <p className="eyebrow">Menu</p>
           <h2>Our favourites</h2>
         </div>
         <div className="signature-grid">
@@ -87,9 +87,9 @@ export default function HomePage() {
       <section className="band">
         <div className="shell band-inner">
           <div>
-            <p className="eyebrow">The book</p>
+            <p className="eyebrow">Book a table</p>
             <h2>Hold a table without calling through the lunch rush.</h2>
-            <p>Pick a day we’re open, a half-hour seating, and a party of up to {cafe.service.maxParty}. The counter can start it for you.</p>
+            <p>Pick a day we’re open, a half-hour seating, and a party of up to {cafe.service.maxParty}. The chat can start it for you.</p>
           </div>
           <Link className="button" href="/book">
             See seatings

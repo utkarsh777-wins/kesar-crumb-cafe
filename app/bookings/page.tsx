@@ -13,7 +13,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
   if (!secret) {
     return (
       <section className="shell block">
-        <p className="eyebrow">The book</p>
+        <p className="eyebrow">Bookings</p>
         <h1>Bookings stay private.</h1>
         <p>Set BOOKINGS_VIEW_SECRET on the server to open this page.</p>
       </section>
@@ -23,8 +23,8 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
   if (!verifyViewToken(secret, jar.get("bookings_view")?.value)) {
     return (
       <section className="shell block">
-        <p className="eyebrow">The book</p>
-        <h1>Open the book.</h1>
+        <p className="eyebrow">Bookings</p>
+        <h1>Open the bookings.</h1>
         <form className="unlock" action={unlockBookings}>
           <label>
             Secret
@@ -46,11 +46,10 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
   const bookings = (await bookingStore().list()).slice().sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`));
   return (
     <section className="shell block">
-      <p className="eyebrow">The book</p>
+      <p className="eyebrow">Bookings</p>
       <h1>Tables held.</h1>
-      <p>Standing floor holds are counted in availability and are not listed here.</p>
       {bookings.length === 0 ? (
-        <p>No bookings in the local book yet.</p>
+        <p>No bookings saved yet.</p>
       ) : (
         <div className="table-wrap">
           <table className="book-table">

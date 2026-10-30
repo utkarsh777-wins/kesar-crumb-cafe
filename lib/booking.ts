@@ -135,8 +135,9 @@ export function evaluateBooking(
   if (!/^\d{10}$/.test(phone)) {
     return { ok: false, reason: "Use a 10-digit mobile number so we can hold the table." };
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(request.email.trim())) {
-    return { ok: false, reason: "Add an email so we know who the table is for." };
+  const email = request.email.trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { ok: false, reason: "That email doesn't look right." };
   }
   if (!Number.isInteger(request.party) || request.party < 1 || request.party > rules.maxParty) {
     return { ok: false, reason: `We can seat 1 to ${rules.maxParty}. For a larger party, call the café.` };
@@ -151,7 +152,7 @@ export function evaluateBooking(
   }
   if (request.date < now.date) return { ok: false, reason: "That date has already passed." };
   if (request.date > addDays(now.date, rules.horizonDays)) {
-    return { ok: false, reason: `The book opens ${rules.horizonDays} days ahead.` };
+    return { ok: false, reason: `You can book up to ${rules.horizonDays} days ahead.` };
   }
   if (request.date === now.date && parseMinutes(request.time) <= now.minutes) {
     return { ok: false, reason: "That seating has already started. Pick a later one." };
@@ -161,10 +162,9 @@ export function evaluateBooking(
       booking.status === "confirmed" &&
       !booking.id.startsWith("SEED-") &&
       normalizePhone(booking.phone) === phone &&
-      booking.date === request.date &&
-      seatsOverlap(booking.time, request.time, rules.seatingMinutes),
+      booking.date === request.date,
   );
-  if (clash) return { ok: false, reason: `This number already has ${clash.id} around that time.` };
+  if (clash) return { ok: false, reason: `This number already has ${clash.id} that day.` };
   const tables = assignTables(tablesRemaining(bookings, request.date, request.time, rules), request.party, rules.maxParty);
   if (!tables) return { ok: false, reason: "That seating is full for a party your size." };
   return { ok: true, tables };

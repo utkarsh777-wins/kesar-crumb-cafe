@@ -16,7 +16,12 @@ import { cafe } from "@/lib/content";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://kesar-and-crumb.example"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000"),
+  ),
   title: { default: `${cafe.name} · bakery café, Phagwara`, template: `%s · ${cafe.name}` },
   description: cafe.hero.lede,
   openGraph: {

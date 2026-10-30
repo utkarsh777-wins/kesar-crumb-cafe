@@ -20,9 +20,9 @@ const CHIPS: Record<Language, string[]> = {
 };
 
 const GREETING: Record<Language, string> = {
-  en: "This is the counter. Ask about a dish, the hours, or a table.",
-  hi: "मैं टेबल बुक करने, मेनू बताने और कैफ़े खुला है या नहीं, यह बताने में मदद कर सकता हूँ।",
-  pa: "ਮੈਂ ਟੇਬਲ ਬੁੱਕ ਕਰਨ, ਮੇਨੂ ਦੱਸਣ ਅਤੇ ਕੈਫੇ ਖੁੱਲ੍ਹਾ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਦੱਸਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ।",
+  en: "Ask about a dish, the hours, or a table.",
+  hi: "नमस्ते! मैं टेबल बुक करने, मेनू बताने और कैफ़े खुला है या नहीं, यह बताने में मदद कर सकता हूँ।",
+  pa: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਟੇਬਲ ਬੁੱਕ ਕਰਨ, ਮੇਨੂ ਦੱਸਣ ਅਤੇ ਕੈਫੇ ਖੁੱਲ੍ਹਾ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਦੱਸਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ।",
 };
 
 const PLACEHOLDER: Record<Language, string> = {
@@ -32,7 +32,7 @@ const PLACEHOLDER: Record<Language, string> = {
 };
 
 const SEND: Record<Language, string> = { en: "Send", hi: "भेजें", pa: "ਭੇਜੋ" };
-const LAUNCH: Record<Language, string> = { en: "Ask the counter", hi: "काउंटर से पूछें", pa: "ਕਾਊਂਟਰ ਤੋਂ ਪੁੱਛੋ" };
+const LAUNCH: Record<Language, string> = { en: "Ask us", hi: "हमसे पूछें", pa: "ਸਾਨੂੰ ਪੁੱਛੋ" };
 const CLOSE: Record<Language, string> = { en: "Close", hi: "बंद करें", pa: "ਬੰਦ ਕਰੋ" };
 
 export function ChatWidget() {
@@ -86,7 +86,7 @@ export function ChatWidget() {
       {
         id: counterId,
         from: "counter",
-        text: payload.text || "The counter is quiet for a moment. Try again.",
+        text: payload.text || "Try that again in a moment.",
         href: payload.href,
         label: payload.label,
         language: replyLanguage,
@@ -108,10 +108,10 @@ export function ChatWidget() {
   return (
     <div className={open ? "chat-dock is-open" : "chat-dock"}>
       {open && (
-        <section className={`chat-panel lang-${language}`} lang={language} aria-label="Ask the counter">
+        <section className={`chat-panel lang-${language}`} lang={language} aria-label="Ask us">
           <header className="chat-head">
             <div>
-              <p className="eyebrow">The counter</p>
+              <p className="eyebrow">Chat</p>
               <h2>Ask Kesar & Crumb</h2>
             </div>
             <button type="button" className="text-button" onClick={() => setOpen(false)}>
@@ -158,7 +158,7 @@ export function ChatWidget() {
             }}
           >
             <label htmlFor="counter-message" className="sr-only">
-              Message the counter
+              Message the café
             </label>
             <input
               id="counter-message"

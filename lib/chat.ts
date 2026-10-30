@@ -109,8 +109,8 @@ export function reply(
   if (/^(?:hi|hello|hey|नमस्ते|ਸਤ ਸ੍ਰੀ ਅਕਾਲ)(?=$|[\s,.!?।])/i.test(text) && text.split(/\s+/).length < 6) {
     return say(language, {
       en: "Hello. I can book a table, talk through the menu, or tell you if we're open.",
-      hi: "मैं टेबल बुक करने, मेनू बताने और कैफ़े खुला है या नहीं, यह बताने में मदद कर सकता हूँ।",
-      pa: "ਮੈਂ ਟੇਬਲ ਬੁੱਕ ਕਰਨ, ਮੇਨੂ ਦੱਸਣ ਅਤੇ ਕੈਫੇ ਖੁੱਲ੍ਹਾ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਦੱਸਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ।",
+      hi: "नमस्ते! मैं टेबल बुक करने, मेनू बताने और कैफ़े खुला है या नहीं, यह बताने में मदद कर सकता हूँ।",
+      pa: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਟੇਬਲ ਬੁੱਕ ਕਰਨ, ਮੇਨੂ ਦੱਸਣ ਅਤੇ ਕੈਫੇ ਖੁੱਲ੍ਹਾ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਦੱਸਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ।",
     });
   }
 
@@ -128,23 +128,27 @@ export function reply(
     return say(language, hoursCopy(source, /monday|सोमवार|ਸੋਮਵਾਰ/i.test(text)));
   }
 
-  if (/where|address|location|map|parking|wifi|wi-fi|dog|payment|upi|chair|kid|cake|phone|call|कहाँ|कहां|पता|पार्किंग|कुत्त|ਕਿੱਥੇ|ਪਤਾ|ਪਾਰਕਿੰਗ/i.test(text)) {
+  if (/where|address|location|map|parking|wifi|wi-fi|dog|payment|upi|chair|kid|cake|phone|number|call|कहाँ|कहां|पता|पार्किंग|कुत्त|फ़ोन|फोन|नंबर|ਫ਼ੋਨ|ਫੋਨ|ਨੰਬਰ|ਕਿੱਥੇ|ਪਤਾ|ਪਾਰਕਿੰਗ/i.test(text)) {
     return say(language, visitCopy(source, text));
   }
 
-  if (/nut|allerg|vegan|gluten|egg|mutton|dairy|onion|मेव|नट|एलर्जी|अंड|शाकाह|ਮੇਵ|ਐਲਰਜ|ਅੰਡ|ਸ਼ਾਕਾਹਾਰ/i.test(text)) {
+  if (/nut|allerg|vegan|gluten|egg|mutton|dairy|onion|मेव|नट|एलर्जी|अंड|शाकाह|ग्लूटेन|वीगन|मटन|माँस|नॉन-वेज|ਮੇਵ|ਐਲਰਜ|ਅੰਡ|ਸ਼ਾਕਾਹਾਰ|ਗਲੂਟਨ|ਵੀਗਨ|ਮਟਨ|ਮਾਸ/i.test(text)) {
     return say(language, dietCopy(source, text, language));
   }
 
   const scored = scoreMenu(lower, source.menu);
-  if (scored[0] && scored[0].score >= 3) return describe(language, scored[0].item);
-  if (/recommend|signature|popular|saffron|kesar|केसर|ਕੇਸਰ|क्या अच्छा|ਕੀ ਵਧੀਆ/i.test(text)) {
+  const asksForSaffron = /^(?:saffron|kesar|केसर|ਕੇਸਰ)[\s?.!।]*$/i.test(text.trim());
+  if (
+    asksForSaffron ||
+    /recommend|signature|popular|spicy|sweet|तीख|मीठ|ਮਿੱਠ|ਤਿੱਖ|क्या अच्छा|ਕੀ ਵਧੀਆ/i.test(text)
+  ) {
     return say(language, recommend(source, text, language));
   }
+  if (scored[0] && scored[0].score >= 3) return describe(language, scored[0].item);
   if (scored[0] && scored[0].score >= 2) return describe(language, scored[0].item);
 
   return say(language, {
-    en: "That's not on the counter. Ask about a dish from the menu, the hours, or a table.",
+    en: "That's not on our menu. Ask about a dish, the hours, or a table.",
     hi: "यह हमारे मेनू में नहीं है। मेनू की किसी डिश, समय, या टेबल के बारे में पूछें।",
     pa: "ਇਹ ਸਾਡੇ ਮੇਨੂ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਮੇਨੂ ਦੀ ਕਿਸੇ ਡਿਸ਼, ਸਮੇਂ, ਜਾਂ ਟੇਬਲ ਬਾਰੇ ਪੁੱਛੋ।",
   });
@@ -212,8 +216,8 @@ function answerBooking(
     return {
       ...say(language, {
         en: `${speakDate(date)} at ${speakTime(time)} is full for ${size}.${extraEn ? ` Still available: ${extraEn}.` : ""}`,
-        hi: `${localDate(date, "hi")} को ${localTime(time, "hi")} ${size} लोगों के लिए भरा है।${extraHi ? ` ये समय खाली हैं: ${extraHi}.` : ""}`,
-        pa: `${localDate(date, "pa")} ਨੂੰ ${localTime(time, "pa")} ${size} ਲੋਕਾਂ ਲਈ ਭਰਿਆ ਹੈ।${extraPa ? ` ਇਹ ਸਮੇਂ ਖਾਲੀ ਹਨ: ${extraPa}.` : ""}`,
+        hi: `${localDate(date, "hi")} को ${localTime(time, "hi")} ${size} लोगों के लिए भरा है।${extraHi ? ` ये समय खाली हैं: ${extraHi}।` : ""}`,
+        pa: `${localDate(date, "pa")} ਨੂੰ ${localTime(time, "pa")} ${size} ਲੋਕਾਂ ਲਈ ਭਰਿਆ ਹੈ।${extraPa ? ` ਇਹ ਸਮੇਂ ਖਾਲੀ ਹਨ: ${extraPa}।` : ""}`,
       }),
       href: `/book?party=${size}&date=${date}`,
       label: linkLabel(language, false),
@@ -222,8 +226,8 @@ function answerBooking(
   return {
     ...say(language, {
       en: `${speakDate(date)} at ${speakTime(time)} for ${size} is available. The table is yours for ${source.service.seatingMinutes} minutes. It is not booked until you confirm it.`,
-      hi: `${localDate(date, "hi")}, ${localTime(time, "hi")}, ${size} लोगों के लिए टेबल खाली है। टेबल ${source.service.seatingMinutes} मिनट के लिए है। अभी बुक नहीं हुई।`,
-      pa: `${localDate(date, "pa")}, ${localTime(time, "pa")}, ${size} ਲੋਕਾਂ ਲਈ ਟੇਬਲ ਖਾਲੀ ਹੈ। ਟੇਬਲ ${source.service.seatingMinutes} ਮਿੰਟ ਲਈ ਹੈ। ਹਾਲੇ ਬੁੱਕ ਨਹੀਂ ਹੋਈ।`,
+      hi: `${localDate(date, "hi")}, ${localTime(time, "hi")}, ${size} लोगों के लिए टेबल खाली है। टेबल ${source.service.seatingMinutes} मिनट के लिए है। बुक करने के लिए नीचे दिया बटन दबाएँ।`,
+      pa: `${localDate(date, "pa")}, ${localTime(time, "pa")}, ${size} ਲੋਕਾਂ ਲਈ ਟੇਬਲ ਖਾਲੀ ਹੈ। ਟੇਬਲ ${source.service.seatingMinutes} ਮਿੰਟ ਲਈ ਹੈ। ਬੁੱਕ ਕਰਨ ਲਈ ਹੇਠਾਂ ਦਿੱਤਾ ਬਟਨ ਦਬਾਓ।`,
     }),
     href: `/book?party=${size}&date=${date}&time=${time}`,
     label: linkLabel(language, true),
@@ -286,14 +290,23 @@ function visitCopy(source: Cafe, text: string): Record<Language, string> {
             ? "kids"
             : /cake|birthday|केक|ਕੇਕ/i.test(text)
               ? "cakes"
-              : /phone|call|फ़ोन|ਫ਼ੋਨ/i.test(text)
-                ? "largeParty"
-                : "";
+              : /phone|number|call|फ़ोन|फोन|नंबर|ਫ਼ੋਨ|ਫੋਨ|ਨੰਬਰ/i.test(text)
+                ? "phone"
+                : /group|party|ग्रुप|ਗਰੁੱਪ/i.test(text)
+                  ? "largeParty"
+                  : "";
+  if (key === "phone") {
+    return {
+      en: `Phone: ${source.contact.phoneDisplay}. This is a sample site.`,
+      hi: `फ़ोन: ${source.contact.phoneDisplay}। यह नमूना साइट है।`,
+      pa: `ਫ਼ੋਨ: ${source.contact.phoneDisplay}। ਇਹ ਨਮੂਨਾ ਸਾਈਟ ਹੈ।`,
+    };
+  }
   if (key && source.notes[key]) return source.notes[key];
   return {
-    en: `Sample address: ${source.location.address.en}.`,
-    hi: `नमूना पता: ${source.location.address.hi}.`,
-    pa: `ਨਮੂਨਾ ਪਤਾ: ${source.location.address.pa}.`,
+    en: `${source.location.address.en}.`,
+    hi: `${source.location.address.hi}।`,
+    pa: `${source.location.address.pa}।`,
   };
 }
 
@@ -307,7 +320,7 @@ function dietCopy(source: Cafe, text: string, language: Language): Record<Langua
       pa: `ਇਹਨਾਂ ਵਿੱਚ ਮੇਵੇ ਹਨ: ${names(nuts)}। ਸਾਡੀ ਬੇਕਰੀ ਵਿੱਚ ਮੇਵੇ ਵਰਤੇ ਜਾਂਦੇ ਹਨ, ਇਸ ਲਈ ਕਿਸੇ ਵੀ ਚੀਜ਼ ਵਿੱਚ ਮੇਵਿਆਂ ਦਾ ਅੰਸ਼ ਹੋ ਸਕਦਾ ਹੈ।`,
     };
   }
-  if (/vegan|वीगन/i.test(text)) {
+  if (/vegan|वीगन|ਵੀਗਨ/i.test(text)) {
     const vegan = source.menu.filter((item) => item.tags.includes("vegan") && !item.allergens.includes("dairy"));
     return {
       en: `Without milk or eggs: ${names(vegan)}. The bakes use butter or ghee.`,
@@ -331,7 +344,7 @@ function dietCopy(source: Cafe, text: string, language: Language): Record<Langua
       pa: `ਅੰਡਾ ਇਸ ਵਿੱਚ ਹੈ: ${names(eggs)}।`,
     };
   }
-  if (/mutton|meat|कीमा|ਕੀਮਾ|मटन/i.test(text)) {
+  if (/mutton|meat|कीमा|ਕੀਮਾ|मटन|माँस|ਮਾਸ|ਮਟਨ/i.test(text)) {
     const meat = source.menu.filter((item) => item.diet === "meat");
     return {
       en: `The non-vegetarian plate: ${names(meat)}.`,
@@ -340,9 +353,9 @@ function dietCopy(source: Cafe, text: string, language: Language): Record<Langua
     };
   }
   return {
-    en: "Tell me the allergen, nuts, gluten, dairy, or egg, and I'll name the dishes.",
-    hi: "एलर्जी बताएँ, मेवे, ग्लूटेन, डेयरी, या अंडा, मैं डिश के नाम बताऊँगा।",
-    pa: "ਐਲਰਜੀ ਦੱਸੋ, ਮੇਵੇ, ਗਲੂਟਨ, ਡੇਅਰੀ, ਜਾਂ ਅੰਡਾ, ਮੈਂ ਡਿਸ਼ ਦੇ ਨਾਮ ਦੱਸਾਂਗਾ।",
+    en: "Which allergen: nuts, gluten, dairy, or egg? I'll name the dishes to skip.",
+    hi: "किस चीज़ से एलर्जी है: मेवे, ग्लूटेन, डेयरी या अंडा? मैं वो डिश बता दूँगा।",
+    pa: "ਕਿਸ ਚੀਜ਼ ਤੋਂ ਐਲਰਜੀ ਹੈ: ਮੇਵੇ, ਗਲੂਟਨ, ਡੇਅਰੀ ਜਾਂ ਅੰਡਾ? ਮੈਂ ਉਹ ਡਿਸ਼ ਦੱਸ ਦਿਆਂਗਾ।",
   };
 }
 
@@ -359,7 +372,7 @@ function recommend(source: Cafe, text: string, language: Language): Record<Langu
         : source.menu.filter((item) => item.signature);
   const line = join(items.slice(0, 4).map((item) => `${dishName(item, language)} (${rupees(item.price)})`), language);
   return {
-    en: `From the counter: ${line}.`,
+    en: `From the menu: ${line}.`,
     hi: `मेनू में: ${line}।`,
     pa: `ਮੇਨੂ ਵਿੱਚ: ${line}।`,
   };
@@ -373,8 +386,8 @@ function describe(language: Language, item: MenuItem): CounterReply {
   const punjabiBlurb = item.descriptionPa ?? item.description;
   return say(language, {
     en: `${item.name} is ${price}. ${item.description}${allergens ? ` Allergens: ${allergens}.` : " No allergens listed."}`,
-    hi: `${name} ${price} का है। ${hindiBlurb}${allergens ? ` एलर्जी: ${allergens}.` : " कोई एलर्जी नहीं लिखी।"}`,
-    pa: `${name} ${price} ਦਾ ਹੈ। ${punjabiBlurb}${allergens ? ` ਐਲਰਜੀ: ${allergens}.` : " ਕੋਈ ਐਲਰਜੀ ਨਹੀਂ ਲਿਖੀ।"}`,
+    hi: `${name} ${price} का है। ${hindiBlurb}${allergens ? ` एलर्जी: ${allergens}।` : " कोई एलर्जी नहीं लिखी।"}`,
+    pa: `${name} ${price} ਦਾ ਹੈ। ${punjabiBlurb}${allergens ? ` ਐਲਰਜੀ: ${allergens}।` : " ਕੋਈ ਐਲਰਜੀ ਨਹੀਂ ਲਿਖੀ।"}`,
   });
 }
 
@@ -434,7 +447,9 @@ function parseClock(text: string, source: Cafe): ClockParse {
   const named = text.match(/(\d{1,2})(?::(\d{2}))?\s*(?:बजे|ਵਜੇ)/);
   const colon = lower.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
   const at = lower.match(/\bat\s+(\d{1,2})(?::(\d{2}))?\b/);
-  const withPeriod = period ? text.match(/(?:रात|शाम|सुबह|दोपहर|ਰਾਤ|ਸ਼ਾਮ|ਸਵੇਰੇ|ਦੁਪਹਿਰ)\s*(\d{1,2})(?::(\d{2}))?/) : null;
+  const withPeriod = period
+    ? text.match(/(?:रात|शाम|सुबह|दोपहर|ਰਾਤ|ਸ਼ਾਮ|ਸਵੇਰੇ|ਦੁਪਹਿਰ)\s*(\d{1,2})(?!\s*(?:लोग|ਲੋਕ|people))(?::(\d{2}))?/)
+    : null;
   if (ampm) {
     hour = Number(ampm[1]);
     minute = ampm[2] ? Number(ampm[2]) : 0;

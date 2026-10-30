@@ -378,6 +378,7 @@ legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.6rem; }
   max-height: min(360px, 48vh);
   overflow: auto;
   display: grid;
+  align-content: start;
   gap: 0.55rem;
   margin: 0.6rem 0;
 }
@@ -422,6 +423,7 @@ legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.6rem; }
 .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 .sample-map { min-height: 180px; display: grid; align-content: center; }
 @media (max-width: 640px) {
+  main { padding-bottom: 5.5rem; }
   .chat-dock.is-open {
     inset: 0;
     width: 100%;

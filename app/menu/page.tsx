@@ -7,11 +7,10 @@ export default function MenuPage() {
   return (
     <section className="shell block">
       <div className="section-head">
-        <p className="eyebrow">The counter</p>
+        <p className="eyebrow">Menu</p>
         <h1>What we’re baking and pouring.</h1>
         <p className="lede">
-          Coffee and fresh bakes, plus a few Punjabi plates for the GT Road crowd. Tell the counter about an allergen
-          and it will name the plates to skip.
+          Coffee and fresh bakes, plus a few Punjabi dishes for the GT Road crowd. Ask about an allergen and the chat will name what to skip.
         </p>
       </div>
       <MenuBrowser menu={cafe.menu} />
