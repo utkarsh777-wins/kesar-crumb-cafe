@@ -100,6 +100,15 @@ describe("indic parsing regressions", () => {
     expect(answer("कल शाम 7 बजे 10 लोगों के लिए टेबल").text).toContain("8 से");
   });
 
+  it("sends non-veg phrases to the meat answer", () => {
+    expect(answer("non-veg").text.toLowerCase()).toContain("keema");
+    expect(answer("non-veg").text).not.toContain("Maggi");
+    expect(answer("ਨਾਨ-ਵੈਜ").text).toContain("ਕੀਮਾ");
+    expect(answer("ਨਾਨ-ਵੈਜ").text).not.toContain("ਮੈਗੀ");
+    expect(answer("नॉनवेज क्या है").text).toContain("कीमा");
+    expect(answer("नॉनवेज क्या है").text).not.toContain("मेनू में नहीं");
+  });
+
   it("answers Hindi and Punjabi diet words instead of missing the menu", () => {
     expect(answer("ग्लूटेन").text).not.toContain("मेनू में नहीं");
     expect(answer("ग्लूटेन").text).toContain("गेहूँ");

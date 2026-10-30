@@ -132,7 +132,7 @@ export function reply(
     return say(language, visitCopy(source, text));
   }
 
-  if (/nut|allerg|vegan|gluten|egg|mutton|dairy|onion|मेव|नट|एलर्जी|अंड|शाकाह|ग्लूटेन|वीगन|मटन|माँस|नॉन-वेज|ਮੇਵ|ਐਲਰਜ|ਅੰਡ|ਸ਼ਾਕਾਹਾਰ|ਗਲੂਟਨ|ਵੀਗਨ|ਮਟਨ|ਮਾਸ/i.test(text)) {
+  if (/nut|allerg|vegan|gluten|egg|mutton|dairy|onion|non-veg|मेव|नट|एलर्जी|अंड|शाकाह|ग्लूटेन|वीगन|मटन|माँस|नॉन-वेज|नॉनवेज|ਮੇਵ|ਐਲਰਜ|ਅੰਡ|ਸ਼ਾਕਾਹਾਰ|ਗਲੂਟਨ|ਵੀਗਨ|ਮਟਨ|ਮਾਸ|ਨਾਨ-ਵੈਜ/i.test(text)) {
     return say(language, dietCopy(source, text, language));
   }
 
