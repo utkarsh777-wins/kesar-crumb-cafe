@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import "@fontsource/fraunces/latin-500.css";
+import "@fontsource/fraunces/latin-500-italic.css";
+import "@fontsource/fraunces/latin-600.css";
+import "@fontsource/fraunces/latin-600-italic.css";
+import "@fontsource/outfit/latin-400.css";
+import "@fontsource/outfit/latin-500.css";
+import "@fontsource/outfit/latin-600.css";
+import "@fontsource/noto-sans-devanagari/devanagari-400.css";
+import "@fontsource/noto-sans-devanagari/devanagari-600.css";
+import "@fontsource/noto-sans-gurmukhi/gurmukhi-400.css";
+import "@fontsource/noto-sans-gurmukhi/gurmukhi-600.css";
+import { ChatWidget } from "@/components/ChatWidget";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { cafe } from "@/lib/content";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: { default: `${cafe.name} — bakery café, Phagwara`, template: `%s — ${cafe.name}` },
+  description: cafe.hero.lede,
+  icons: { icon: "/favicon.svg" },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <ChatWidget />
+      </body>
+    </html>
+  );
+}

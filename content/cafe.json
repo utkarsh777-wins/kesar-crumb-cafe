@@ -1,0 +1,306 @@
+{
+  "name": "Kesar & Crumb",
+  "sampleNote": "The address, phone, and email on this page are sample content.",
+  "hero": {
+    "eyebrow": "GT Road · Phagwara · near LPU",
+    "title": "Saffron in the crumb.",
+    "titleEmphasis": "Coffee that waits for you.",
+    "lede": "A bakery café on GT Road in Phagwara, a short ride from Lovely Professional University. Coffee, bakes, and a few Punjabi plates. Hold a table before you leave campus."
+  },
+  "story": {
+    "en": "Kesar & Crumb is a small bakery café on GT Road, close to Lovely Professional University. Students and neighbours come in for filter coffee, laminated bakes, and a few Punjabi plates. There are thirty seats.",
+    "hi": "केसर एंड क्रम्ब फगवाड़ा में जीटी रोड पर एक छोटा बेकरी कैफ़े है, लवली प्रोफेशनल यूनिवर्सिटी के पास। यहाँ फ़िल्टर कॉफ़ी, बेक, और कुछ पंजाबी प्लेटें मिलती हैं। तीस सीटें हैं।",
+    "pa": "ਕੇਸਰ ਐਂਡ ਕ੍ਰੰਬ ਫਗਵਾੜਾ ਵਿੱਚ ਜੀਟੀ ਰੋਡ ਉੱਤੇ ਇੱਕ ਛੋਟਾ ਬੇਕਰੀ ਕੈਫੇ ਹੈ, ਲਵਲੀ ਪ੍ਰੋਫੈਸ਼ਨਲ ਯੂਨੀਵਰਸਿਟੀ ਦੇ ਨੇੜੇ। ਇੱਥੇ ਫਿਲਟਰ ਕੌਫੀ, ਬੇਕ, ਅਤੇ ਕੁਝ ਪੰਜਾਬੀ ਪਲੇਟਾਂ ਮਿਲਦੀਆਂ ਹਨ। ਤੀਹ ਸੀਟਾਂ ਹਨ।"
+  },
+  "location": {
+    "city": "Phagwara",
+    "region": "Punjab",
+    "landmark": "near Lovely Professional University",
+    "road": "GT Road",
+    "addressLines": [
+      "Shop 12, GT Road, near Lovely Professional University",
+      "Phagwara, Punjab 144411"
+    ],
+    "mapEmbed": "https://www.openstreetmap.org/export/embed.html?bbox=75.690%2C31.245%2C75.720%2C31.264&layer=mapnik&marker=31.2536%2C75.7037",
+    "mapLink": "https://www.openstreetmap.org/?mlat=31.2536&mlon=75.7037#map=16/31.2536/75.7037"
+  },
+  "contact": {
+    "phoneDisplay": "01824 500 100",
+    "phoneTel": "+911824500100",
+    "email": "hello@kesarandcrumb.example"
+  },
+  "service": {
+    "open": "08:00",
+    "close": "22:00",
+    "lastSeating": "21:00",
+    "closedWeekday": 1,
+    "closedDay": "Monday",
+    "seatingMinutes": 90,
+    "holdMinutes": 15,
+    "horizonDays": 21,
+    "maxParty": 8,
+    "seats": 30,
+    "tables": { "two": 6, "four": 3, "six": 1 }
+  },
+  "notes": {
+    "parking": {
+      "en": "There is space along the GT Road service lane. The university gates are a short ride from the café.",
+      "hi": "जीटी रोड की सर्विस लेन में जगह मिल जाती है। यूनिवर्सिटी के गेट से कैफ़े थोड़ी सवारी पर है।",
+      "pa": "ਜੀਟੀ ਰੋਡ ਦੀ ਸਰਵਿਸ ਲੇਨ ਵਿੱਚ ਥਾਂ ਮਿਲ ਜਾਂਦੀ ਹੈ। ਯੂਨੀਵਰਸਿਟੀ ਦੇ ਗੇਟ ਤੋਂ ਕੈਫੇ ਥੋੜ੍ਹੀ ਸਵਾਰੀ ਉੱਤੇ ਹੈ।"
+    },
+    "wifi": {
+      "en": "The guest network name is printed on the bill.",
+      "hi": "गेस्ट नेटवर्क का नाम बिल पर छपा होता है।",
+      "pa": "ਗੈਸਟ ਨੈੱਟਵਰਕ ਦਾ ਨਾਮ ਬਿੱਲ ਉੱਤੇ ਛਪਿਆ ਹੁੰਦਾ ਹੈ।"
+    },
+    "dogs": {
+      "en": "Dogs stay outside. A water bowl is by the step.",
+      "hi": "कुत्ते बाहर रहते हैं। सीढ़ी के पास पानी का कटोरा है।",
+      "pa": "ਕੁੱਤੇ ਬਾਹਰ ਰਹਿੰਦੇ ਹਨ। ਪੌੜੀ ਕੋਲ ਪਾਣੀ ਦਾ ਕਟੋਰਾ ਹੈ।"
+    },
+    "payment": {
+      "en": "UPI, cards, and cash. Holding a table is not charged.",
+      "hi": "UPI, कार्ड, और नकद। मेज रखने का शुल्क नहीं है।",
+      "pa": "UPI, ਕਾਰਡ, ਅਤੇ ਨਕਦ। ਮੇਜ਼ ਰੱਖਣ ਦਾ ਖ਼ਰਚਾ ਨਹੀਂ।"
+    },
+    "kids": {
+      "en": "Write in the booking note if you need a high chair.",
+      "hi": "हाई चेयर चाहिए तो बुकिंग नोट में लिख दें।",
+      "pa": "ਹਾਈ ਚੇਅਰ ਚਾਹੀਦੀ ਹੋਵੇ ਤਾਂ ਬੁਕਿੰਗ ਨੋਟ ਵਿੱਚ ਲਿਖ ਦਿਓ।"
+    },
+    "cakes": {
+      "en": "A saffron loaf needs a day's notice. Add it to the booking note, or message the café.",
+      "hi": "केसर लॉफ के लिए एक दिन पहले बता दें। बुकिंग नोट में लिखें, या कैफ़े को संदेश भेजें।",
+      "pa": "ਕੇਸਰ ਲੋਫ ਲਈ ਇੱਕ ਦਿਨ ਪਹਿਲਾਂ ਦੱਸ ਦਿਓ। ਬੁਕਿੰਗ ਨੋਟ ਵਿੱਚ ਲਿਖੋ, ਜਾਂ ਕੈਫੇ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ।"
+    },
+    "largeParty": {
+      "en": "Parties larger than 8 need a phone call.",
+      "hi": "8 से बड़े ग्रुप के लिए फ़ोन करें।",
+      "pa": "8 ਤੋਂ ਵੱਡੇ ਗਰੁੱਪ ਲਈ ਫ਼ੋਨ ਕਰੋ।"
+    }
+  },
+  "menu": [
+    {
+      "id": "saffron-crumb-bun",
+      "name": "Saffron Crumb Bun",
+      "nameHi": "केसर क्रम्ब बन",
+      "namePa": "ਕੇਸਰ ਕ੍ਰੰਬ ਬਣ",
+      "price": 180,
+      "category": "Bakes",
+      "description": "Torn brioche, saffron butter crumb, a thread of kesar and a little salt.",
+      "diet": "vegetarian",
+      "tags": ["saffron", "signature", "sweet", "bun"],
+      "allergens": ["gluten", "dairy"],
+      "signature": true
+    },
+    {
+      "id": "ghee-croissant",
+      "name": "Ghee Croissant",
+      "nameHi": "घी क्रोइसैन",
+      "namePa": "ਘਿਓ ਕਰੋਇਸਾਂ",
+      "price": 220,
+      "category": "Bakes",
+      "description": "Laminated overnight with cultured butter and a last fold of ghee.",
+      "diet": "vegetarian",
+      "tags": ["butter", "ghee"],
+      "allergens": ["gluten", "dairy"]
+    },
+    {
+      "id": "gur-para",
+      "name": "Gur Para",
+      "nameHi": "गुड़ पारा",
+      "namePa": "ਗੁੜ ਪਾਰਾ",
+      "price": 80,
+      "category": "Bakes",
+      "description": "Wheat bites fried and tumbled in jaggery. A Punjabi tin-box sweet.",
+      "diet": "vegetarian",
+      "tags": ["punjabi", "jaggery", "sweet"],
+      "allergens": ["gluten"]
+    },
+    {
+      "id": "pistachio-kouign",
+      "name": "Pistachio Kouign-amann",
+      "nameHi": "पिस्ता कूइन-अमान",
+      "namePa": "ਪਿਸਤਾ ਕੂਇਨ-ਅਮਾਨ",
+      "price": 260,
+      "category": "Bakes",
+      "description": "Caramelised layers, pistachio praline, flaky salt.",
+      "diet": "vegetarian",
+      "tags": ["nuts", "pistachio", "signature", "sweet"],
+      "allergens": ["gluten", "dairy", "nuts"],
+      "signature": true
+    },
+    {
+      "id": "phagwara-filter",
+      "name": "Phagwara Filter",
+      "nameHi": "फगवाड़ा फ़िल्टर",
+      "namePa": "ਫਗਵਾੜਾ ਫਿਲਟਰ",
+      "price": 120,
+      "category": "Coffee",
+      "description": "Decoction in a davara and tumbler. Milk if you want it, black if you don't.",
+      "diet": "vegetarian",
+      "tags": ["coffee", "filter", "signature"],
+      "allergens": [],
+      "signature": true
+    },
+    {
+      "id": "saffron-latte",
+      "name": "Saffron Latte",
+      "nameHi": "केसर लाटे",
+      "namePa": "ਕੇਸਰ ਲਾਤੇ",
+      "price": 210,
+      "category": "Coffee",
+      "description": "Espresso, hot milk, saffron warmed in a spoon of sugar.",
+      "diet": "vegetarian",
+      "tags": ["saffron", "coffee", "signature"],
+      "allergens": ["dairy"],
+      "signature": true
+    },
+    {
+      "id": "cold-brew",
+      "name": "Black Jaggery Cold Brew",
+      "nameHi": "गुड़ कोल्ड ब्रू",
+      "namePa": "ਗੁੜ ਕੋਲਡ ਬਰੂ",
+      "price": 200,
+      "category": "Coffee",
+      "description": "Steeped overnight, sweetened with jaggery, over one large ice.",
+      "diet": "vegetarian",
+      "tags": ["coffee", "jaggery", "vegan"],
+      "allergens": []
+    },
+    {
+      "id": "cutting-chai",
+      "name": "Cutting Chai",
+      "nameHi": "कटिंग चाय",
+      "namePa": "ਕਟਿੰਗ ਚਾਹ",
+      "price": 60,
+      "category": "Chai",
+      "description": "Short glass, strong brew, ginger and a little milk.",
+      "diet": "vegetarian",
+      "tags": ["chai", "ginger", "signature"],
+      "allergens": ["dairy"],
+      "signature": true
+    },
+    {
+      "id": "sweet-lassi",
+      "name": "Sweet Lassi",
+      "nameHi": "मीठी लस्सी",
+      "namePa": "ਮਿੱਠੀ ਲੱਸੀ",
+      "price": 140,
+      "category": "Chai",
+      "description": "Yogurt, cold milk, and sugar, the way a Punjabi summer glass should be.",
+      "diet": "vegetarian",
+      "tags": ["punjabi", "lassi", "cold"],
+      "allergens": ["dairy"]
+    },
+    {
+      "id": "kahwa",
+      "name": "Kashmiri Kahwa",
+      "nameHi": "कश्मीरी कहवा",
+      "namePa": "ਕਸ਼ਮੀਰੀ ਕਹਵਾ",
+      "price": 160,
+      "category": "Chai",
+      "description": "Saffron, rose, and cinnamon. Nuts only if you ask.",
+      "diet": "vegetarian",
+      "tags": ["saffron", "tea", "vegan"],
+      "allergens": []
+    },
+    {
+      "id": "paneer-tikki-bun",
+      "name": "Paneer Tikki Bun",
+      "nameHi": "पनीर टिक्की बन",
+      "namePa": "ਪਨੀਰ ਟਿੱਕੀ ਬਣ",
+      "price": 240,
+      "category": "Savoury",
+      "description": "A soft bun, spiced paneer tikki, and a stripe of mint.",
+      "diet": "vegetarian",
+      "tags": ["punjabi", "paneer", "spicy"],
+      "allergens": ["gluten", "dairy"]
+    },
+    {
+      "id": "amritsari-kulcha",
+      "name": "Amritsari Kulcha",
+      "nameHi": "अमृतसरी कुलचा",
+      "namePa": "ਅੰਮ੍ਰਿਤਸਰੀ ਕੁਲਚਾ",
+      "price": 210,
+      "category": "Savoury",
+      "description": "Stuffed kulcha with potato and a spoon of chole on the side.",
+      "diet": "vegetarian",
+      "tags": ["punjabi", "kulcha", "spicy"],
+      "allergens": ["gluten", "dairy"]
+    },
+    {
+      "id": "keema-puff",
+      "name": "Keema Puff",
+      "nameHi": "कीमा पफ",
+      "namePa": "ਕੀਮਾ ਪਫ",
+      "price": 220,
+      "category": "Savoury",
+      "description": "Mutton keema and peas inside a puff pastry shell.",
+      "diet": "meat",
+      "tags": ["mutton", "spicy"],
+      "allergens": ["gluten", "dairy"]
+    },
+    {
+      "id": "egg-bun",
+      "name": "Pepper Egg Bun",
+      "nameHi": "काली मिर्च अंडा बन",
+      "namePa": "ਕਾਲੀ ਮਿਰਚ ਅੰਡਾ ਬਣ",
+      "price": 210,
+      "category": "Savoury",
+      "description": "A soft bun and peppered egg. Not vegetarian.",
+      "diet": "eggetarian",
+      "tags": ["egg"],
+      "allergens": ["gluten", "egg", "dairy"]
+    },
+    {
+      "id": "pinni",
+      "name": "Pinni",
+      "nameHi": "पिन्नी",
+      "namePa": "ਪਿੰਨੀ",
+      "price": 90,
+      "category": "Sweets",
+      "description": "Wheat, ghee, and jaggery, rolled into a Punjabi pinni. There are nuts inside.",
+      "diet": "vegetarian",
+      "tags": ["punjabi", "nuts", "sweet", "signature"],
+      "allergens": ["gluten", "dairy", "nuts"],
+      "signature": true
+    },
+    {
+      "id": "kesari",
+      "name": "Kesari Rava Bowl",
+      "nameHi": "केसरी रवा",
+      "namePa": "ਕੇਸਰੀ ਰਵਾ",
+      "price": 170,
+      "category": "Sweets",
+      "description": "Warm semolina, saffron, and ghee. Cashews come on the side.",
+      "diet": "vegetarian",
+      "tags": ["saffron", "sweet"],
+      "allergens": ["gluten", "dairy", "nuts"]
+    },
+    {
+      "id": "date-walnut",
+      "name": "Date & Walnut Slice",
+      "nameHi": "खजूर और अखरोट",
+      "namePa": "ਖਜੂਰ ਅਤੇ ਅਖਰੋਟ",
+      "price": 200,
+      "category": "Sweets",
+      "description": "A dense slice of dates, walnut, and brown butter.",
+      "diet": "vegetarian",
+      "tags": ["nuts", "walnut", "sweet"],
+      "allergens": ["gluten", "dairy", "nuts"]
+    },
+    {
+      "id": "kulfi-affogato",
+      "name": "Kulfi Affogato",
+      "nameHi": "कुल्फी एफोगाटो",
+      "namePa": "ਕੁਲਫੀ ਐਫੋਗਾਟੋ",
+      "price": 250,
+      "category": "Sweets",
+      "description": "Malai kulfi with a shot of hot espresso poured over it.",
+      "diet": "vegetarian",
+      "tags": ["punjabi", "coffee", "sweet"],
+      "allergens": ["dairy", "nuts"]
+    }
+  ]
+}

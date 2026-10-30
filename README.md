@@ -1,21 +1,86 @@
 # Kesar & Crumb
 
-Website for Kesar & Crumb, a 30-seat saffron bakery café on Church Street, Bengaluru.
+Bakery café site for Kesar & Crumb on GT Road in Phagwara, near Lovely Professional University. Guests can read the menu, ask the counter in English, Hindi, or Punjabi, and hold a table.
 
-Guests can read the menu, ask the counter, and hold a table. The counter answers from the café’s menu, hours, and the table book in this browser. It can prefill a booking. Seatings are every half hour from 8:00 am to 9:00 pm, Tuesday to Sunday. Mondays are closed. A party of 1–8 is seated on the real floor: six two-tops, three four-tops, and one communal six, for 90 minutes, so neighbouring times share the same tables.
+The address, phone, and email in `content/cafe.json` are sample content. The footer says so.
 
-Bookings stay in this browser (`localStorage`). A few floor holds are seeded so lunch and 7pm look lived-in. Nothing is sent to a server.
-
-## Run
+## Setup
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:5173
+Open http://localhost:3000
 
 ```bash
 npm test
+npm run lint
+npm run typecheck
 npm run build
 ```
+
+## Environment
+
+| Variable | Purpose |
+| --- | --- |
+| `LLM_PROVIDER` | `none`, `openai`, `groq`, `gemini`, or `openrouter`. `none` keeps the rule-based counter. |
+| `LLM_API_KEY` | Server-only key. Never exposed to the browser. |
+| `LLM_MODEL` | Optional model id. Each provider has a default when this is empty. |
+| `BOOKING_WEBHOOK_URL` | Optional URL that receives each create and cancel as JSON. |
+| `BOOKINGS_FILE` | Optional path for the local JSON book. Defaults to `data/bookings.json`. |
+| `BOOKINGS_VIEW_SECRET` | Password for `/bookings`. The page stays closed until this is set. |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Digits with country code, for example `919876543210`. Adds WhatsApp links. |
+
+Leave `LLM_PROVIDER` as `none` when you have no key. The counter still answers from the menu and the live book, and it will not invent a dish or a price. If a model is configured and its reply mentions a price that is not on the menu, that reply is dropped and the rule-based answer is used instead.
+
+## Bookings
+
+`POST /api/bookings` checks the floor (six two-tops, three four-tops, one communal six), 90-minute overlaps, the closed day, and the horizon, then writes the guest booking. Reads and writes go through a storage adapter:
+
+- Local JSON at `data/bookings.json` (or `BOOKINGS_FILE`). On a read-only disk the adapter falls back to `/tmp/kesar-crumb-bookings.json`.
+- If `BOOKING_WEBHOOK_URL` is set, the same event is POSTed. A failed webhook does not undo the local save.
+
+On Vercel the filesystem is ephemeral, so the JSON file only prevents double-booking on that instance. Use the webhook if you need a copy that outlives the instance.
+
+`/bookings` lists guest rows after the secret matches. Floor holds used for availability are not listed.
+
+### Google Sheets
+
+Paste this into Extensions → Apps Script, save, then Deploy → New deployment → Web app. Execute as yourself, and allow anyone to access it. Put the web app URL in `BOOKING_WEBHOOK_URL`. Add a header row in the sheet if you want one: Time, Event, Reference, Name, Phone, Email, Party, Date, Seating, Note, Status.
+
+```javascript
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const body = JSON.parse(e.postData.contents);
+  const booking = body.booking || {};
+  sheet.appendRow([
+    new Date(),
+    body.event || "",
+    booking.id || "",
+    booking.name || "",
+    booking.phone || "",
+    booking.email || "",
+    booking.party || "",
+    booking.date || "",
+    booking.time || "",
+    booking.note || "",
+    booking.status || "",
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+## Vercel
+
+Import the GitHub repository. Framework preset is Next.js, so no build command or output directory is required. Add the environment variables from the table above, then deploy.
+
+## Rebranding
+
+Edit `content/cafe.json`. That file holds the name, address, hours, floor, notes, and menu, including Hindi and Punjabi dish names. The site and the counter read it at startup. A missing name, a bad price, or a menu item without all three languages fails the build.
+
+## Counter
+
+The chat widget can be switched to English, हिन्दी, or ਪੰਜਾਬੀ. A message in Devanagari or Gurmukhi selects that language on its own. Hindi and Punjabi use Noto Sans.

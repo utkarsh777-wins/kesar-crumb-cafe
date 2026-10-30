@@ -1,0 +1,179 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import type { Language } from "@/lib/content";
+
+type Bubble = {
+  id: number;
+  from: "guest" | "counter";
+  text: string;
+  href?: string;
+  label?: string;
+  language: Language;
+};
+
+const CHIPS: Record<Language, string[]> = {
+  en: ["Hours today", "Table for 2 tomorrow at 7pm", "Anything with nuts?"],
+  hi: ["आज का समय", "कल शाम 7 बजे 2 लोगों के लिए मेज", "मेवे किसमें हैं?"],
+  pa: ["ਅੱਜ ਦਾ ਸਮਾਂ", "ਕੱਲ੍ਹ ਸ਼ਾਮ 7 ਵਜੇ 2 ਲੋਕਾਂ ਲਈ ਮੇਜ਼", "ਮੇਵੇ ਕਿਹੜੀ ਚੀਜ਼ ਵਿੱਚ ਹਨ?"],
+};
+
+const GREETING: Record<Language, string> = {
+  en: "This is the counter. Ask about a dish, the hours, or a table.",
+  hi: "यह काउंटर है। पकवान, समय, या मेज के बारे में पूछें।",
+  pa: "ਇਹ ਕਾਊਂਟਰ ਹੈ। ਪਕਵਾਨ, ਸਮੇਂ, ਜਾਂ ਮੇਜ਼ ਬਾਰੇ ਪੁੱਛੋ।",
+};
+
+const PLACEHOLDER: Record<Language, string> = {
+  en: "A table, a dish, an allergen",
+  hi: "मेज, पकवान, या एलर्जी",
+  pa: "ਮੇਜ਼, ਪਕਵਾਨ, ਜਾਂ ਐਲਰਜੀ",
+};
+
+const SEND: Record<Language, string> = { en: "Send", hi: "भेजें", pa: "ਭੇਜੋ" };
+const LAUNCH: Record<Language, string> = { en: "Ask the counter", hi: "काउंटर से पूछें", pa: "ਕਾਊਂਟਰ ਤੋਂ ਪੁੱਛੋ" };
+const CLOSE: Record<Language, string> = { en: "Close", hi: "बंद करें", pa: "ਬੰਦ ਕਰੋ" };
+
+export function ChatWidget() {
+  const [language, setLanguage] = useState<Language>("en");
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [messages, setMessages] = useState<Bubble[]>([
+    { id: 1, from: "counter", text: GREETING.en, language: "en" },
+  ]);
+  const listRef = useRef<HTMLDivElement>(null);
+  const nextId = useRef(2);
+  const languageRef = useRef(language);
+  languageRef.current = language;
+
+  useEffect(() => {
+    const saved = window.sessionStorage.getItem("kesar-language");
+    if (saved === "hi" || saved === "pa" || saved === "en") setLanguage(saved);
+  }, []);
+
+  useEffect(() => {
+    window.sessionStorage.setItem("kesar-language", language);
+  }, [language]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [messages, open]);
+
+  async function ask(text: string, forced?: Language) {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    const preference = forced ?? languageRef.current;
+    const guestId = nextId.current++;
+    const counterId = nextId.current++;
+    setMessages((current) => [...current, { id: guestId, from: "guest", text: trimmed, language: preference }]);
+    setDraft("");
+    setOpen(true);
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ message: trimmed, language: preference }),
+    });
+    const payload = (await response.json()) as { text?: string; href?: string; label?: string; language?: Language };
+    const replyLanguage = payload.language === "hi" || payload.language === "pa" ? payload.language : "en";
+    setMessages((current) => [
+      ...current,
+      {
+        id: counterId,
+        from: "counter",
+        text: payload.text || "The counter is quiet for a moment. Try again.",
+        href: payload.href,
+        label: payload.label,
+        language: replyLanguage,
+      },
+    ]);
+  }
+
+  useEffect(() => {
+    const onAsk = (event: Event) => {
+      const detail = (event as CustomEvent<{ en: string; hi: string; pa: string }>).detail;
+      if (!detail) return;
+      const preference = languageRef.current;
+      void ask(detail[preference], preference);
+    };
+    window.addEventListener("kesar-ask", onAsk);
+    return () => window.removeEventListener("kesar-ask", onAsk);
+  }, []);
+
+  return (
+    <div className="chat-dock">
+      {open && (
+        <section className={`chat-panel lang-${language}`} lang={language} aria-label="Ask the counter">
+          <header className="chat-head">
+            <div>
+              <p className="eyebrow">The counter</p>
+              <h2>Ask Kesar & Crumb</h2>
+            </div>
+            <button type="button" className="text-button" onClick={() => setOpen(false)}>
+              {CLOSE[language]}
+            </button>
+          </header>
+          <div className="lang-switch" role="group" aria-label="Language">
+            {(
+              [
+                ["en", "English"],
+                ["hi", "हिन्दी"],
+                ["pa", "ਪੰਜਾਬੀ"],
+              ] as const
+            ).map(([code, label]) => (
+              <button key={code} type="button" aria-pressed={language === code} onClick={() => setLanguage(code)}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="chat-log" ref={listRef} role="log" aria-live="polite">
+            {messages.map((message) => (
+              <article key={message.id} className={`bubble ${message.from} lang-${message.language}`} lang={message.language}>
+                <p>{message.text}</p>
+                {message.href && message.label && (
+                  <Link href={message.href} onClick={() => setOpen(false)}>
+                    {message.label}
+                  </Link>
+                )}
+              </article>
+            ))}
+          </div>
+          <div className="chips">
+            {CHIPS[language].map((chip) => (
+              <button key={chip} type="button" onClick={() => void ask(chip)}>
+                {chip}
+              </button>
+            ))}
+          </div>
+          <form
+            className="chat-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void ask(draft);
+            }}
+          >
+            <label htmlFor="counter-message" className="sr-only">
+              Message the counter
+            </label>
+            <input
+              id="counter-message"
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              placeholder={PLACEHOLDER[language]}
+              autoComplete="off"
+            />
+            <button type="submit">{SEND[language]}</button>
+          </form>
+        </section>
+      )}
+      <button type="button" className={`chat-launcher lang-${language}`} lang={language} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        {open ? CLOSE[language] : LAUNCH[language]}
+      </button>
+    </div>
+  );
+}
+
+export function askAboutDish(names: { en: string; hi: string; pa: string }) {
+  window.dispatchEvent(new CustomEvent("kesar-ask", { detail: names }));
+}
