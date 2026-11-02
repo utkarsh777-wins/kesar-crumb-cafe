@@ -65,7 +65,7 @@ img, svg { max-width: 100%; }
   border: 0;
 }
 :focus-visible {
-  outline: 2px solid var(--terracotta);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -302,9 +302,9 @@ img, svg { max-width: 100%; }
   padding: 1.2rem;
   margin-bottom: 1rem;
 }
-fieldset { border: 0; padding: 0; margin: 0 0 1.2rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 1.2rem; min-width: 0; }
 legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.6rem; }
-.dates { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.4rem; }
+.dates { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.4rem; max-width: 100%; }
 .date-chip {
   display: flex;
   flex-direction: column;

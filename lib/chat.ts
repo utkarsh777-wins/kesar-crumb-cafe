@@ -136,6 +136,14 @@ export function reply(
     return say(language, dietCopy(source, text, language));
   }
 
+  const normalized = normalizeNukta(text);
+  const isMasala = /masala|मसाला|ਮਸਾਲਾ|मसाले|ਮਸਾਲੇ/i.test(normalized);
+  const isSpecificChai = /cutting|कटिंग|ਕਟਿੰਗ|kahwa|कहवा|ਕਹਵਾ/i.test(normalized);
+
+  if (isChaiQuery(normalized) && (isMasala || !isSpecificChai)) {
+    return say(language, chaiCopy(source, normalized, language));
+  }
+
   const scored = scoreMenu(lower, source.menu);
   const asksForSaffron = /^(?:saffron|kesar|केसर|ਕੇਸਰ)[\s?.!।]*$/i.test(text.trim());
   if (
@@ -357,6 +365,41 @@ function dietCopy(source: Cafe, text: string, language: Language): Record<Langua
     en: "Which allergen: nuts, gluten, dairy, or egg? I'll name the dishes to skip.",
     hi: "किस चीज़ से एलर्जी है: मेवे, ग्लूटेन, डेयरी या अंडा? मैं वो डिश बता दूँगा।",
     pa: "ਕਿਸ ਚੀਜ਼ ਤੋਂ ਐਲਰਜੀ ਹੈ: ਮੇਵੇ, ਗਲੂਟਨ, ਡੇਅਰੀ ਜਾਂ ਅੰਡਾ? ਮੈਂ ਉਹ ਡਿਸ਼ ਦੱਸ ਦਿਆਂਗਾ।",
+  };
+}
+
+export function normalizeNukta(text: string): string {
+  return text.normalize("NFD").replace(/[\u093C\u0A3C]/g, "").normalize("NFC");
+}
+
+export function isChaiQuery(text: string): boolean {
+  const normalized = normalizeNukta(text);
+  const latin = /\b(?:ch(?:ai|aa?)|tea)\b/i.test(normalized);
+  const indic = /(?:^|[^\p{L}\p{M}\p{N}])(?:चाय|चाह|ਟੀ|ਚਾਹ|ਚਾ)(?:$|[^\p{L}\p{M}\p{N}])/u.test(normalized);
+  return latin || indic;
+}
+
+function chaiCopy(source: Cafe, text: string, language: Language): Record<Language, string> {
+  const isMasala = /masala|मसाला|ਮਸਾਲਾ|मसाले|ਮਸਾਲੇ/i.test(text);
+  const cutting = source.menu.find((item) => item.id === "cutting-chai");
+  const kahwa = source.menu.find((item) => item.id === "kahwa");
+  const cuttingPrice = cutting ? rupees(cutting.price) : "₹40";
+  const kahwaPrice = kahwa ? rupees(kahwa.price) : "₹70";
+  const cuttingName = cutting ? dishName(cutting, language) : "Cutting Chai";
+  const kahwaName = kahwa ? dishName(kahwa, language) : "Kashmiri Kahwa";
+
+  if (isMasala) {
+    return {
+      en: `We don't make a separate masala chai. On the tea menu, we have ${cuttingName} (${cuttingPrice}, ginger and milk) and ${kahwaName} (${kahwaPrice}, saffron and cinnamon).`,
+      hi: `हमारे पास अलग से मसाला चाय नहीं है। चाय में हमारे पास ${cuttingName} (${cuttingPrice}, अदरक और दूध) और ${kahwaName} (${kahwaPrice}, केसर और दालचीनी) है।`,
+      pa: `ਸਾਡੇ ਕੋਲ ਵੱਖਰੀ ਮਸਾਲਾ ਚਾਹ ਨਹੀਂ ਹੈ। ਚਾਹ ਵਿੱਚ ਸਾਡੇ ਕੋਲ ${cuttingName} (${cuttingPrice}, ਅਦਰਕ ਅਤੇ ਦੁੱਧ) ਅਤੇ ${kahwaName} (${kahwaPrice}, ਕੇਸਰ ਅਤੇ ਦਾਲਚੀਨੀ) ਹੈ।`,
+    };
+  }
+
+  return {
+    en: `On the tea menu, we have ${cuttingName} (${cuttingPrice}, ginger and milk) and ${kahwaName} (${kahwaPrice}, saffron and cinnamon).`,
+    hi: `चाय में हमारे पास ${cuttingName} (${cuttingPrice}, अदरक और दूध) और ${kahwaName} (${kahwaPrice}, केसर और दालचीनी) है।`,
+    pa: `ਚਾਹ ਵਿੱਚ ਸਾਡੇ ਕੋਲ ${cuttingName} (${cuttingPrice}, ਅਦਰਕ ਅਤੇ ਦੁੱਧ) ਅਤੇ ${kahwaName} (${kahwaPrice}, ਕੇਸਰ ਅਤੇ ਦਾਲਚੀਨੀ) ਹੈ।`,
   };
 }
 

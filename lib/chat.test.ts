@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rules, cafe, menuPrices } from "./content";
-import { detectLanguage, reply } from "./chat";
+import { detectLanguage, normalizeNukta, reply } from "./chat";
 import { pricesAreGrounded } from "./llm-guard";
 import type { Booking } from "./booking";
 
@@ -169,3 +169,77 @@ describe("indic parsing regressions", () => {
     expect(answer("क्या वीगन है?").text).not.toContain("फ़िल्टर कॉफ़ी");
   });
 });
+
+describe("chai and masala chai intent", () => {
+  it("normalizes combining and precomposed nukta characters", () => {
+    expect(normalizeNukta("च़ाय")).toBe("चाय");
+    expect(normalizeNukta("ਜ਼")).toBe("ਜ");
+    expect(normalizeNukta("ਫ਼")).toBe("ਫ");
+    expect(normalizeNukta("ਸ਼")).toBe("ਸ");
+    expect(normalizeNukta("क़")).toBe("क");
+  });
+
+  it("answers English masala chai and chai inquiries with real menu items", () => {
+    const masala = answer("do you have masala chai");
+    expect(masala.language).toBe("en");
+    expect(masala.text).toContain("Cutting Chai");
+    expect(masala.text).toContain("₹40");
+    expect(masala.text).toContain("Kashmiri Kahwa");
+    expect(masala.text).toContain("₹70");
+    expect(masala.text.toLowerCase()).toContain("don't make a separate masala chai");
+    expect(pricesAreGrounded(masala.text, menuPrices())).toBe(true);
+
+    const chai = answer("chai");
+    expect(chai.language).toBe("en");
+    expect(chai.text).toContain("Cutting Chai");
+    expect(chai.text).not.toContain("not on our menu");
+
+    const chaa = answer("chaa");
+    expect(chaa.language).toBe("en");
+    expect(chaa.text).toContain("Cutting Chai");
+    expect(chaa.text).not.toContain("not on our menu");
+  });
+
+  it("answers Hindi masala chai with real menu items and handles nuktas", () => {
+    const hindi = answer("मसाला चाय मिलेगी?");
+    expect(hindi.language).toBe("hi");
+    expect(hindi.text).toContain("कटिंग चाय");
+    expect(hindi.text).toContain("₹40");
+    expect(hindi.text).toContain("कश्मीरी कहवा");
+    expect(hindi.text).toContain("₹70");
+    expect(hindi.text).not.toContain("मेनू में नहीं");
+    expect(pricesAreGrounded(hindi.text, menuPrices())).toBe(true);
+
+    const nuktaHindi = answer("मसाला च़ाय मिलेगी?");
+    expect(nuktaHindi.language).toBe("hi");
+    expect(nuktaHindi.text).toContain("कटिंग चाय");
+    expect(nuktaHindi.text).not.toContain("मेनू में नहीं");
+
+    const plainHindi = answer("चाय मिलेगी?");
+    expect(plainHindi.language).toBe("hi");
+    expect(plainHindi.text).toContain("कटिंग चाय");
+    expect(plainHindi.text).not.toContain("मेनू में नहीं");
+  });
+
+  it("answers Punjabi masala chai with real menu items and handles nuktas", () => {
+    const punjabi = answer("ਮਸਾਲਾ ਚਾਹ ਹੈ?");
+    expect(punjabi.language).toBe("pa");
+    expect(punjabi.text).toContain("ਕਟਿੰਗ ਚਾਹ");
+    expect(punjabi.text).toContain("₹40");
+    expect(punjabi.text).toContain("ਕਸ਼ਮੀਰੀ ਕਹਵਾ");
+    expect(punjabi.text).toContain("₹70");
+    expect(punjabi.text).not.toContain("ਮੇਨੂ ਵਿੱਚ ਨਹੀਂ");
+    expect(pricesAreGrounded(punjabi.text, menuPrices())).toBe(true);
+
+    const nuktaPunjabi = answer("ਮਸਾਲਾ ਚ਼ਾਹ ਹੈ?");
+    expect(nuktaPunjabi.language).toBe("pa");
+    expect(nuktaPunjabi.text).toContain("ਕਟਿੰਗ ਚਾਹ");
+    expect(nuktaPunjabi.text).not.toContain("ਮੇਨੂ ਵਿੱਚ ਨਹੀਂ");
+
+    const plainPunjabi = answer("ਕੀ ਚਾਹ ਮਿਲੇਗੀ?");
+    expect(plainPunjabi.language).toBe("pa");
+    expect(plainPunjabi.text).toContain("ਕਟਿੰਗ ਚਾਹ");
+    expect(plainPunjabi.text).not.toContain("ਮੇਨੂ ਵਿੱਚ ਨਹੀਂ");
+  });
+});
+

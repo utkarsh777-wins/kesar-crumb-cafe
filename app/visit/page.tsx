@@ -53,10 +53,13 @@ export default function VisitPage() {
             )}
           </p>
         </div>
-        <div className="map-card sample-map">
-          <p className="eyebrow">Sample address</p>
-          <p>{cafe.location.address.en}</p>
-          <p>No map pin. This is not a real café location.</p>
+        <div className="map-card">
+          <iframe
+            title={`${cafe.name} map`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(cafe.location.address.en)}&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </div>
     </section>
