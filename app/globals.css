@@ -333,9 +333,43 @@ legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.6rem; }
 .hours { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
 .hours th, .hours td { text-align: left; padding: 0.45rem 0; border-bottom: 1px solid var(--line); font-weight: 400; }
 .hours th { width: 45%; }
-.map-card { background: var(--cream); border: 1px solid var(--line); padding: 0.6rem; }
-.map-card iframe { width: 100%; height: 320px; border: 0; }
-.map-card p { margin: 0.6rem 0.3rem; }
+.map-card {
+  position: relative;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  padding: 0.6rem;
+}
+.map-card iframe {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  display: block;
+}
+.map-warning {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: min(220px, calc(100% - 1.5rem));
+  width: max-content;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--cream) 92%, transparent);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.map-pin {
+  flex-shrink: 0;
+  color: var(--terracotta);
+}
 
 .site-footer {
   margin-top: 3rem;
