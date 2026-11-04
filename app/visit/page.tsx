@@ -55,11 +55,12 @@ export default function VisitPage() {
         </div>
         <div className="map-card">
           <iframe
-            title={`${cafe.name} map`}
-            src={`https://www.google.com/maps?q=${encodeURIComponent(cafe.location.address.en)}&output=embed`}
+            title={cafe.notes.mapTitle.en}
+            src={`https://www.google.com/maps?q=${encodeURIComponent("GT Road, Phagwara, Punjab")}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
+          <p>{cafe.notes.mapCaption.en}</p>
         </div>
       </div>
     </section>

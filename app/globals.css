@@ -252,6 +252,7 @@ img, svg { max-width: 100%; }
 }
 .band .button { background: var(--saffron); color: var(--ink); border-color: var(--saffron); }
 .band .eyebrow { color: #e7c56a; }
+.band :focus-visible { outline-color: var(--cream); }
 
 .menu-tools, .filters, .choice-row, .hero-actions, .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .menu-tools { justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }

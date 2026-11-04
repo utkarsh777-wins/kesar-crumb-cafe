@@ -391,15 +391,15 @@ function chaiCopy(source: Cafe, text: string, language: Language): Record<Langua
   if (isMasala) {
     return {
       en: `We don't make a separate masala chai. On the tea menu, we have ${cuttingName} (${cuttingPrice}, ginger and milk) and ${kahwaName} (${kahwaPrice}, saffron and cinnamon).`,
-      hi: `हमारे पास अलग से मसाला चाय नहीं है। चाय में हमारे पास ${cuttingName} (${cuttingPrice}, अदरक और दूध) और ${kahwaName} (${kahwaPrice}, केसर और दालचीनी) है।`,
-      pa: `ਸਾਡੇ ਕੋਲ ਵੱਖਰੀ ਮਸਾਲਾ ਚਾਹ ਨਹੀਂ ਹੈ। ਚਾਹ ਵਿੱਚ ਸਾਡੇ ਕੋਲ ${cuttingName} (${cuttingPrice}, ਅਦਰਕ ਅਤੇ ਦੁੱਧ) ਅਤੇ ${kahwaName} (${kahwaPrice}, ਕੇਸਰ ਅਤੇ ਦਾਲਚੀਨੀ) ਹੈ।`,
+      hi: `हमारे पास अलग से मसाला चाय नहीं है। चाय के लिए हमारे पास ${cuttingName} (${cuttingPrice}, अदरक और दूध) और ${kahwaName} (${kahwaPrice}, केसर और दालचीनी) हैं।`,
+      pa: `ਸਾਡੇ ਕੋਲ ਵੱਖਰੀ ਮਸਾਲਾ ਚਾਹ ਨਹੀਂ ਹੈ। ਚਾਹ ਵਿੱਚ ਸਾਡੇ ਕੋਲ ${cuttingName} (${cuttingPrice}, ਅਦਰਕ ਅਤੇ ਦੁੱਧ) ਅਤੇ ${kahwaName} (${kahwaPrice}, ਕੇਸਰ ਅਤੇ ਦਾਲਚੀਨੀ) ਹਨ।`,
     };
   }
 
   return {
     en: `On the tea menu, we have ${cuttingName} (${cuttingPrice}, ginger and milk) and ${kahwaName} (${kahwaPrice}, saffron and cinnamon).`,
-    hi: `चाय में हमारे पास ${cuttingName} (${cuttingPrice}, अदरक और दूध) और ${kahwaName} (${kahwaPrice}, केसर और दालचीनी) है।`,
-    pa: `ਚਾਹ ਵਿੱਚ ਸਾਡੇ ਕੋਲ ${cuttingName} (${cuttingPrice}, ਅਦਰਕ ਅਤੇ ਦੁੱਧ) ਅਤੇ ${kahwaName} (${kahwaPrice}, ਕੇਸਰ ਅਤੇ ਦਾਲਚੀਨੀ) ਹੈ।`,
+    hi: `चाय के लिए हमारे पास ${cuttingName} (${cuttingPrice}, अदरक और दूध) और ${kahwaName} (${kahwaPrice}, केसर और दालचीनी) हैं।`,
+    pa: `ਚਾਹ ਵਿੱਚ ਸਾਡੇ ਕੋਲ ${cuttingName} (${cuttingPrice}, ਅਦਰਕ ਅਤੇ ਦੁੱਧ) ਅਤੇ ${kahwaName} (${kahwaPrice}, ਕੇਸਰ ਅਤੇ ਦਾਲਚੀਨੀ) ਹਨ।`,
   };
 }
 
