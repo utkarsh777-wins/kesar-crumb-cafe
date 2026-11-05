@@ -1,8 +1,12 @@
 # Kesar & Crumb
 
-Bakery café site for Kesar & Crumb on GT Road in Phagwara, near Lovely Professional University. Guests can read the menu, ask in English, Hindi, or Punjabi, and hold a table.
+Sample bakery café site for Kesar & Crumb on GT Road in Phagwara, near Lovely Professional University. Guests can read the menu, ask in English, Hindi, or Punjabi, and hold a table. The live sample is [kesar-crumb-cafe.vercel.app](https://kesar-crumb-cafe.vercel.app).
 
-The address, phone, and email in `content/cafe.json` are sample content. The footer says so.
+<p align="center"><a href="https://kesar-crumb-cafe.vercel.app"><img src="docs/media/showcase-preview.webp" alt="Kesar & Crumb sample site walkthrough: menu, multilingual AI chat, table booking" width="800"></a></p>
+
+Home is `/`. The menu is `/menu`, table booking is `/book`, and hours and visit notes are `/visit`. The chat is on every page.
+
+The address, phone, and email in `content/cafe.json` are sample content. The footer says so. A ribbon at the top of every page says "Sample site".
 
 ## Setup
 
