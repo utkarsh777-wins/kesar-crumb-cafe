@@ -1,6 +1,7 @@
 import raw from "../content/cafe.json";
 import type { HouseRules } from "./booking";
 import { parseMinutes, seatingSlots, speakTime, weekdayName } from "./time";
+import { localTime } from "./speech";
 
 export type Language = "en" | "hi" | "pa";
 export type Localized = Record<Language, string>;
@@ -22,6 +23,15 @@ export type MenuItem = {
   signature?: boolean;
 };
 
+export type CafeNotes = Record<string, Localized> & {
+  visitEyebrow: Localized;
+  hoursTitle: Localized;
+  hoursCaption: Localized;
+  closed: Localized;
+  seating: Localized;
+  beforeYouCome: Localized;
+};
+
 export type Cafe = {
   name: string;
   sampleNote: string;
@@ -32,6 +42,8 @@ export type Cafe = {
     region: string;
     landmark: string;
     road: string;
+    cityLocalized: Localized;
+    roadLocalized: Localized;
     address: Localized;
   };
   contact: { phoneDisplay: string; phoneTel: string; email: string };
@@ -48,7 +60,7 @@ export type Cafe = {
     seats: number;
     tables: { two: number; four: number; six: number };
   };
-  notes: Record<string, Localized>;
+  notes: CafeNotes;
   menu: MenuItem[];
 };
 
@@ -127,13 +139,61 @@ export function menuPrices(source: Cafe = cafe): number[] {
   return source.menu.map((item) => item.price);
 }
 
-export function weekHours(source: Cafe = cafe): { day: string; closed: boolean; label: string }[] {
+const DAY_NOTE_KEYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+
+export const VISIT_TIP_KEYS = [
+  "parking",
+  "wifi",
+  "kids",
+  "dogs",
+  "payment",
+  "largeParty",
+] as const;
+
+export const VISIT_COPY_KEYS = [
+  "visitEyebrow",
+  "hoursTitle",
+  "hoursCaption",
+  "closed",
+  "seating",
+  "beforeYouCome",
+  "parking",
+  "wifi",
+  "kids",
+  "dogs",
+  "payment",
+  "largeParty",
+  "mapTitle",
+  "mapCaption",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+  "sunday",
+] as const;
+
+
+export function visitHeading(source: Cafe = cafe, language: Language = "en"): string {
+  const road = source.location.roadLocalized?.[language] ?? source.location.road;
+  const city = source.location.cityLocalized?.[language] ?? source.location.city;
+  const period = language === "en" ? "." : "।";
+  return `${road}, ${city}${period}`;
+}
+
+export function weekHours(source: Cafe = cafe, language: Language = "en"): { day: string; closed: boolean; label: string }[] {
   return [1, 2, 3, 4, 5, 6, 0].map((index) => {
     const closed = index === source.service.closedWeekday;
+    const dayKey = DAY_NOTE_KEYS[index];
+    const day = source.notes[dayKey]?.[language] ?? weekdayName(index);
+    const closedLabel = source.notes.closed?.[language] ?? "Closed";
+    const openTime = language === "en" ? speakTime(source.service.open) : localTime(source.service.open, language);
+    const closeTime = language === "en" ? speakTime(source.service.close) : localTime(source.service.close, language);
     return {
-      day: weekdayName(index),
+      day,
       closed,
-      label: closed ? "Closed" : `${speakTime(source.service.open)} – ${speakTime(source.service.close)}`,
+      label: closed ? closedLabel : `${openTime} – ${closeTime}`,
     };
   });
 }

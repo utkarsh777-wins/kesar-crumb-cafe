@@ -17,6 +17,16 @@
     "region": "Punjab",
     "landmark": "near the Golden Temple",
     "road": "Ramsar Road",
+    "cityLocalized": {
+      "en": "Amritsar",
+      "hi": "अमृतसर",
+      "pa": "ਅੰਮ੍ਰਿਤਸਰ"
+    },
+    "roadLocalized": {
+      "en": "Ramsar Road",
+      "hi": "रामसर रोड",
+      "pa": "ਰਾਮਸਰ ਰੋਡ"
+    },
     "address": {
       "en": "Sample address, near the Golden Temple, Amritsar, Punjab",
       "hi": "नमूना पता, स्वर्ण मंदिर के पास, अमृतसर, पंजाब",
@@ -79,13 +89,78 @@
     },
     "mapCaption": {
       "en": "Sample location · not a real café",
-      "hi": "सैंपल लोकेशन · असली कैफ़े नहीं है",
-      "pa": "ਸੈਂਪਲ ਲੋਕੇਸ਼ਨ · ਅਸਲੀ ਕੈਫ਼ੇ ਨਹੀਂ ਹੈ"
+      "hi": "नमूना जगह · यह असली कैफ़े नहीं है",
+      "pa": "ਨਮੂਨਾ ਥਾਂ · ਇਹ ਅਸਲੀ ਕੈਫ਼ੇ ਨਹੀਂ ਹੈ"
     },
     "mapTitle": {
       "en": "Area map",
       "hi": "इलाके का नक्शा",
       "pa": "ਇਲਾਕੇ ਦਾ ਨਕਸ਼ਾ"
+    },
+    "visitEyebrow": {
+      "en": "Visit us",
+      "hi": "हमसे मिलें",
+      "pa": "ਸਾਨੂੰ ਮਿਲੋ"
+    },
+    "hoursTitle": {
+      "en": "Hours",
+      "hi": "समय",
+      "pa": "ਸਮਾਂ"
+    },
+    "hoursCaption": {
+      "en": "Opening hours",
+      "hi": "खुलने का समय",
+      "pa": "ਖੁੱਲ੍ਹਣ ਦਾ ਸਮਾਂ"
+    },
+    "closed": {
+      "en": "Closed",
+      "hi": "बंद",
+      "pa": "ਬੰਦ"
+    },
+    "seating": {
+      "en": "A seating lasts {minutes} minutes.",
+      "hi": "एक सीटिंग {minutes} मिनट की होती है।",
+      "pa": "ਇੱਕ ਸੀਟਿੰਗ {minutes} ਮਿੰਟ ਦੀ ਹੁੰਦੀ ਹੈ।"
+    },
+    "beforeYouCome": {
+      "en": "Before you come",
+      "hi": "आने से पहले",
+      "pa": "ਆਉਣ ਤੋਂ ਪਹਿਲਾਂ"
+    },
+    "monday": {
+      "en": "Monday",
+      "hi": "सोमवार",
+      "pa": "ਸੋਮਵਾਰ"
+    },
+    "tuesday": {
+      "en": "Tuesday",
+      "hi": "मंगलवार",
+      "pa": "ਮੰਗਲਵਾਰ"
+    },
+    "wednesday": {
+      "en": "Wednesday",
+      "hi": "बुधवार",
+      "pa": "ਬੁੱਧਵਾਰ"
+    },
+    "thursday": {
+      "en": "Thursday",
+      "hi": "गुरुवार",
+      "pa": "ਵੀਰਵਾਰ"
+    },
+    "friday": {
+      "en": "Friday",
+      "hi": "शुक्रवार",
+      "pa": "ਸ਼ੁੱਕਰਵਾਰ"
+    },
+    "saturday": {
+      "en": "Saturday",
+      "hi": "शनिवार",
+      "pa": "ਸ਼ਨੀਵਾਰ"
+    },
+    "sunday": {
+      "en": "Sunday",
+      "hi": "रविवार",
+      "pa": "ਐਤਵਾਰ"
     }
   },
   "menu": [
