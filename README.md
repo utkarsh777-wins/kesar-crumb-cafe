@@ -1,6 +1,6 @@
 # Kesar & Crumb
 
-Bakery café site for Kesar & Crumb on GT Road in Phagwara, near Lovely Professional University. Guests can read the menu, ask in English, Hindi, or Punjabi, and hold a table.
+Bakery café site for Kesar & Crumb on Ramsar Road in Amritsar, near the Golden Temple. Guests can read the menu, ask in English, Hindi, or Punjabi, and hold a table.
 
 The address, phone, and email in `content/cafe.json` are sample content. The footer says so.
 

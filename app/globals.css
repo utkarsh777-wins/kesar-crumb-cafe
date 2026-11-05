@@ -441,10 +441,10 @@ legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.6rem; }
   border-radius: 12px;
   padding: 0.75rem 0.9rem;
 }
-.lang-hi, .lang-hi h2, .lang-hi button, .lang-hi input, .lang-hi p {
+.lang-hi, .lang-hi h2, .lang-hi button, .lang-hi input, .lang-hi p, .lang-hi span {
   font-family: var(--font-hi), var(--sans);
 }
-.lang-pa, .lang-pa h2, .lang-pa button, .lang-pa input, .lang-pa p {
+.lang-pa, .lang-pa h2, .lang-pa button, .lang-pa input, .lang-pa p, .lang-pa span {
   font-family: var(--font-pa), var(--sans);
 }
 .lang-switch { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }

@@ -2,25 +2,25 @@
   "name": "Kesar & Crumb",
   "sampleNote": "The address, phone, and email on this page are sample content.",
   "hero": {
-    "eyebrow": "GT Road · Phagwara · near LPU",
+    "eyebrow": "Ramsar Road · Amritsar",
     "title": "Saffron in the crumb.",
     "titleEmphasis": "Coffee that waits for you.",
-    "lede": "A bakery café on GT Road in Phagwara, a short ride from Lovely Professional University. Coffee, fresh bakes, and a few Punjabi dishes."
+    "lede": "A bakery café on Ramsar Road in Amritsar. Coffee, fresh bakes, and a few Punjabi dishes."
   },
   "story": {
-    "en": "Kesar & Crumb is a small bakery café on GT Road in Phagwara, near Lovely Professional University. Filter coffee, fresh bakes, and a few Punjabi dishes. Thirty seats.",
-    "hi": "केसर एंड क्रम्ब, लवली प्रोफेशनल यूनिवर्सिटी के पास, फगवाड़ा के जीटी रोड पर एक छोटा-सा बेकरी कैफ़े है। यहाँ फ़िल्टर कॉफ़ी, बेकरी का सामान और कुछ पंजाबी खाना मिलता है। बैठने के लिए तीस सीटें हैं।",
-    "pa": "ਕੇਸਰ ਐਂਡ ਕ੍ਰੰਬ, ਲਵਲੀ ਪ੍ਰੋਫੈਸ਼ਨਲ ਯੂਨੀਵਰਸਿਟੀ ਦੇ ਨੇੜੇ, ਫਗਵਾੜਾ ਦੀ ਜੀਟੀ ਰੋਡ 'ਤੇ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਬੇਕਰੀ ਕੈਫੇ ਹੈ। ਇੱਥੇ ਫਿਲਟਰ ਕੌਫੀ, ਬੇਕਰੀ ਦਾ ਸਮਾਨ ਅਤੇ ਕੁਝ ਪੰਜਾਬੀ ਖਾਣਾ ਮਿਲਦਾ ਹੈ। ਬੈਠਣ ਲਈ ਤੀਹ ਸੀਟਾਂ ਹਨ।"
+    "en": "Kesar & Crumb is a small bakery café on Ramsar Road in Amritsar. Filter coffee, fresh bakes, and a few Punjabi dishes. Thirty seats.",
+    "hi": "केसर एंड क्रम्ब, अमृतसर के रामसर रोड पर एक छोटा-सा बेकरी कैफ़े है। यहाँ फ़िल्टर कॉफ़ी, बेकरी का सामान और कुछ पंजाबी खाना मिलता है। बैठने के लिए तीस सीटें हैं।",
+    "pa": "ਕੇਸਰ ਐਂਡ ਕ੍ਰੰਬ, ਅੰਮ੍ਰਿਤਸਰ ਦੇ ਰਾਮਸਰ ਰੋਡ 'ਤੇ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਬੇਕਰੀ ਕੈਫੇ ਹੈ। ਇੱਥੇ ਫਿਲਟਰ ਕੌਫੀ, ਬੇਕਰੀ ਦਾ ਸਮਾਨ ਅਤੇ ਕੁਝ ਪੰਜਾਬੀ ਖਾਣਾ ਮਿਲਦਾ ਹੈ। ਬੈਠਣ ਲਈ ਤੀਹ ਸੀਟਾਂ ਹਨ।"
   },
   "location": {
-    "city": "Phagwara",
+    "city": "Amritsar",
     "region": "Punjab",
-    "landmark": "near Lovely Professional University",
-    "road": "GT Road",
+    "landmark": "near the Golden Temple",
+    "road": "Ramsar Road",
     "address": {
-      "en": "Sample address, near Lovely Professional University, Phagwara, Punjab",
-      "hi": "नमूना पता, लवली प्रोफेशनल यूनिवर्सिटी के पास, फगवाड़ा, पंजाब",
-      "pa": "ਨਮੂਨਾ ਪਤਾ, ਲਵਲੀ ਪ੍ਰੋਫੈਸ਼ਨਲ ਯੂਨੀਵਰਸਿਟੀ ਦੇ ਨੇੜੇ, ਫਗਵਾੜਾ, ਪੰਜਾਬ"
+      "en": "Sample address, near the Golden Temple, Amritsar, Punjab",
+      "hi": "नमूना पता, स्वर्ण मंदिर के पास, अमृतसर, पंजाब",
+      "pa": "ਨਮੂਨਾ ਪਤਾ, ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਦੇ ਨੇੜੇ, ਅੰਮ੍ਰਿਤਸਰ, ਪੰਜਾਬ"
     }
   },
   "contact": {
@@ -43,9 +43,9 @@
   },
   "notes": {
     "parking": {
-      "en": "There is space along the GT Road service lane. The university is a few minutes away.",
-      "hi": "जीटी रोड की सर्विस लेन में जगह मिल जाती है। यूनिवर्सिटी बस कुछ मिनट की दूरी पर है।",
-      "pa": "ਜੀਟੀ ਰੋਡ ਦੀ ਸਰਵਿਸ ਲੇਨ ਵਿੱਚ ਥਾਂ ਮਿਲ ਜਾਂਦੀ ਹੈ। ਯੂਨੀਵਰਸਿਟੀ ਬਸ ਕੁਝ ਮਿੰਟਾਂ ਦੀ ਦੂਰੀ 'ਤੇ ਹੈ।"
+      "en": "Paid parking is available nearby. Street parking in the old city is limited.",
+      "hi": "आसपास पेड पार्किंग मिल जाती है। पुराने शहर की गलियों में गाड़ी लगाने की जगह सीमित है।",
+      "pa": "ਨੇੜੇ ਪੇਡ ਪਾਰਕਿੰਗ ਮਿਲ ਜਾਂਦੀ ਹੈ। ਪੁਰਾਣੇ ਸ਼ਹਿਰ ਦੀਆਂ ਗਲੀਆਂ ਵਿੱਚ ਗੱਡੀ ਲਾਉਣ ਦੀ ਥਾਂ ਘੱਟ ਹੈ।"
     },
     "wifi": {
       "en": "The guest network name is printed on the bill.",
@@ -78,14 +78,14 @@
       "pa": "8 ਤੋਂ ਵੱਡੇ ਗਰੁੱਪ ਲਈ ਕੈਫੇ ਨੂੰ ਫ਼ੋਨ ਕਰੋ।"
     },
     "mapCaption": {
-      "en": "The map shows the area, not a real café.",
-      "hi": "नक्शे में बस इलाका दिखाया गया है, यह असली कैफ़े नहीं है।",
-      "pa": "ਨਕਸ਼ੇ ਵਿੱਚ ਸਿਰਫ਼ ਇਲਾਕਾ ਦਿਖਾਇਆ ਗਿਆ ਹੈ, ਇਹ ਅਸਲੀ ਕੈਫ਼ੇ ਨਹੀਂ ਹੈ।"
+      "en": "Sample location · not a real café",
+      "hi": "सैंपल लोकेशन · असली कैफ़े नहीं है",
+      "pa": "ਸੈਂਪਲ ਲੋਕੇਸ਼ਨ · ਅਸਲੀ ਕੈਫ਼ੇ ਨਹੀਂ ਹੈ"
     },
     "mapTitle": {
-      "en": "Area map: GT Road, Phagwara",
-      "hi": "इलाके का नक्शा: जी.टी. रोड, फगवाड़ा",
-      "pa": "ਇਲਾਕੇ ਦਾ ਨਕਸ਼ਾ: ਜੀ.ਟੀ. ਰੋਡ, ਫਗਵਾੜਾ"
+      "en": "Area map",
+      "hi": "इलाके का नक्शा",
+      "pa": "ਇਲਾਕੇ ਦਾ ਨਕਸ਼ਾ"
     }
   },
   "menu": [

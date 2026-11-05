@@ -55,10 +55,12 @@ describe("counter languages", () => {
     expect(missing.text).not.toMatch(/₹/);
   });
 
-  it("names Phagwara when asked where the café is", () => {
-    expect(answer("where are you?").text).toContain("Phagwara");
-    expect(answer("पता क्या है?").text).toContain("फगवाड़ा");
+  it("names Amritsar when asked where the café is", () => {
+    expect(answer("where are you?").text).toContain("Amritsar");
+    expect(answer("पता क्या है?").text).toContain("अमृतसर");
     expect(answer("पता क्या है?").text).toContain("नमूना पता");
+    expect(answer("ਪਤਾ ਕੀ ਹੈ?").text).toContain("ਅੰਮ੍ਰਿਤਸਰ");
+    expect(answer("ਪਤਾ ਕੀ ਹੈ?").text).toContain("ਨਮੂਨਾ ਪਤਾ");
   });
 });
 
