@@ -22,10 +22,10 @@ export const metadata: Metadata = {
         ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
         : "http://localhost:3000"),
   ),
-  title: { default: `${cafe.name} · bakery café, Phagwara`, template: `%s · ${cafe.name}` },
+  title: { default: `${cafe.name} · bakery café, Amritsar`, template: `%s · ${cafe.name}` },
   description: cafe.hero.lede,
   openGraph: {
-    title: `${cafe.name} · bakery café, Phagwara`,
+    title: `${cafe.name} · bakery café, Amritsar`,
     description: cafe.hero.lede,
     locale: "en_IN",
     type: "website",

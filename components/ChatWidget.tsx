@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Language } from "@/lib/content";
+import { getStoredLanguage, setStoredLanguage, LANGUAGE_EVENT } from "@/lib/use-language";
 
 type Bubble = {
   id: number;
@@ -46,12 +47,22 @@ export function ChatWidget() {
   languageRef.current = language;
 
   useEffect(() => {
-    const saved = window.sessionStorage.getItem("kesar-language");
-    if (saved === "hi" || saved === "pa" || saved === "en") setLanguage(saved);
+    const saved = getStoredLanguage();
+    if (saved !== "en") setLanguage(saved);
+
+    const onLanguageChange = (event: Event) => {
+      const custom = event as CustomEvent<Language>;
+      if ((custom.detail === "en" || custom.detail === "hi" || custom.detail === "pa") && custom.detail !== languageRef.current) {
+        setLanguage(custom.detail);
+      }
+    };
+    window.addEventListener(LANGUAGE_EVENT, onLanguageChange);
+    return () => window.removeEventListener(LANGUAGE_EVENT, onLanguageChange);
+
   }, []);
 
   useEffect(() => {
-    window.sessionStorage.setItem("kesar-language", language);
+    setStoredLanguage(language);
     setMessages((current) => {
       if (current.length === 1 && current[0].from === "counter") {
         return [{ id: current[0].id, from: "counter", text: GREETING[language], language }];

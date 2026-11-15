@@ -1,6 +1,6 @@
 # Kesar & Crumb
 
-Sample bakery café site for Kesar & Crumb on GT Road in Phagwara, near Lovely Professional University. Guests can read the menu, ask in English, Hindi, or Punjabi, and hold a table. The live sample is [kesar-crumb-cafe.vercel.app](https://kesar-crumb-cafe.vercel.app).
+Sample bakery café site for Kesar & Crumb on Ramsar Road in Amritsar, near the Golden Temple. Guests can read the menu, ask in English, Hindi, or Punjabi, and hold a table. The live sample is [kesar-crumb-cafe.vercel.app](https://kesar-crumb-cafe.vercel.app).
 
 <p align="center"><a href="https://kesar-crumb-cafe.vercel.app"><img src="docs/media/showcase-preview.webp" alt="Kesar & Crumb sample site walkthrough: menu, multilingual AI chat, table booking" width="800"></a></p>
 
