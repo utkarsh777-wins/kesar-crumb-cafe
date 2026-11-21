@@ -1,6 +1,7 @@
 [
   {
     "id": "saffron-crumb-bun",
+    "title": "Saffron bun 20051213 001",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Saffron_bun_20051213_001.jpg/1600px-Saffron_bun_20051213_001.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Saffron_bun_20051213_001.jpg",
     "photographer": "Jonas Bergsten",
@@ -10,6 +11,7 @@
   },
   {
     "id": "ghee-croissant",
+    "title": "Croissants au beurre (18953292873)",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Croissants_au_beurre_%2818953292873%29.jpg/1600px-Croissants_au_beurre_%2818953292873%29.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg",
     "photographer": "Herry Wibisono (herryway)",
@@ -19,6 +21,7 @@
   },
   {
     "id": "gur-para",
+    "title": "Shankarpali sweets mithai Western India 2012",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Shankarpali_sweets_mithai_Western_India_2012.jpg/1600px-Shankarpali_sweets_mithai_Western_India_2012.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Shankarpali_sweets_mithai_Western_India_2012.jpg",
     "photographer": "Vijay Sonar",
@@ -28,8 +31,9 @@
   },
   {
     "id": "pistachio-kouign",
-    "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Kouign_Amann_at_bakery_in_Tr%C3%A9gastel.jpg/1600px-Kouign_Amann_at_bakery_in_Tr%C3%A9gastel.jpg",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Kouign_Amann_at_bakery_in_Tr%C3%A9gastel.jpg",
+    "title": "Kouign Amann sold in Tokyo bakery",
+    "direct_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Kouign_Amann_sold_in_Tokyo_bakery.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Kouign_Amann_sold_in_Tokyo_bakery.jpg",
     "photographer": "Syced",
     "licence": "CC0",
     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -37,6 +41,7 @@
   },
   {
     "id": "filter-coffee",
+    "title": "Indian filter coffee in Dabarah",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Indian_filter_coffee_in_Dabarah.jpg/1600px-Indian_filter_coffee_in_Dabarah.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Indian_filter_coffee_in_Dabarah.jpg",
     "photographer": "Cheeni",
@@ -46,6 +51,7 @@
   },
   {
     "id": "saffron-latte",
+    "title": "Latte - Baker Street Coffee, Brighton 2024-01-22",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Latte_-_Baker_Street_Coffee%2C_Brighton_2024-01-22.jpg/1600px-Latte_-_Baker_Street_Coffee%2C_Brighton_2024-01-22.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Latte_-_Baker_Street_Coffee,_Brighton_2024-01-22.jpg",
     "photographer": "Andy Li",
@@ -55,6 +61,7 @@
   },
   {
     "id": "cold-coffee",
+    "title": "Cold Coffee 2",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Cold_Coffee_2.jpg/1600px-Cold_Coffee_2.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Cold_Coffee_2.jpg",
     "photographer": "Gannu03",
@@ -64,6 +71,7 @@
   },
   {
     "id": "cold-brew",
+    "title": "Japanese iced coffee - 01",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Japanese_iced_coffee_-_01.jpg/1600px-Japanese_iced_coffee_-_01.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Japanese_iced_coffee_-_01.jpg",
     "photographer": "Quercus acuta",
@@ -73,6 +81,7 @@
   },
   {
     "id": "cutting-chai",
+    "title": "Cutting chai",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Cutting_chai.jpg/1600px-Cutting_chai.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Cutting_chai.jpg",
     "photographer": "Photosticlife",
@@ -82,6 +91,7 @@
   },
   {
     "id": "sweet-lassi",
+    "title": "Lassi 1",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Lassi_1.jpg/1600px-Lassi_1.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Lassi_1.jpg",
     "photographer": "Gaurav Dhwaj Khadka",
@@ -91,6 +101,7 @@
   },
   {
     "id": "mango-shake",
+    "title": "Mango Shake 2",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mango_Shake_2.jpg/1600px-Mango_Shake_2.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Mango_Shake_2.jpg",
     "photographer": "MarvinBikolano",
@@ -100,6 +111,7 @@
   },
   {
     "id": "kahwa",
+    "title": "Kashmiri Kahwa (28963)",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Kashmiri_Kahwa_%2828963%29.jpg/1600px-Kashmiri_Kahwa_%2828963%29.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Kashmiri_Kahwa_(28963).jpg",
     "photographer": "Gannu03",
@@ -109,6 +121,7 @@
   },
   {
     "id": "veg-maggi",
+    "title": "Vegetable Maggi 3",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Vegetable_Maggi_3.jpg/1600px-Vegetable_Maggi_3.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Vegetable_Maggi_3.jpg",
     "photographer": "Ganesh Mohan T",
@@ -118,6 +131,7 @@
   },
   {
     "id": "aloo-patty",
+    "title": "Chai and Veg Puff",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Chai_and_Veg_Puff.jpg/1280px-Chai_and_Veg_Puff.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Chai_and_Veg_Puff.jpg",
     "photographer": "Rijushna Gogoi",
@@ -127,6 +141,7 @@
   },
   {
     "id": "veg-momos",
+    "title": "Veg Momo 1",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Veg_Momo_1.jpg/1280px-Veg_Momo_1.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Veg_Momo_1.jpg",
     "photographer": "Gaurav Dhwaj Khadka",
@@ -136,6 +151,7 @@
   },
   {
     "id": "veg-sandwich",
+    "title": "Grilled Vegetable Sandwich",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Grilled_Vegetable_Sandwich.jpg/1280px-Grilled_Vegetable_Sandwich.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Grilled_Vegetable_Sandwich.jpg",
     "photographer": "Vanshiikaa",
@@ -145,15 +161,17 @@
   },
   {
     "id": "paneer-tikki-bun",
-    "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Paneer_tikki.JPG/1280px-Paneer_tikki.JPG",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Paneer_tikki.JPG",
-    "photographer": "Foody1989",
+    "title": "Aloo Tikki in between bun",
+    "direct_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Aloo_Tikki_in_between_bun.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Aloo_Tikki_in_between_bun.jpg",
+    "photographer": "Ravi Dwivedi",
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "note": "Paneer tikki. The bun is not shown."
+    "note": "Aloo tikki in a bun. The tikki is potato, not paneer."
   },
   {
     "id": "amritsari-kulcha",
+    "title": "Amritsari Kulcha served with chhole",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Amritsari_Kulcha_served_with_chhole.jpg/1280px-Amritsari_Kulcha_served_with_chhole.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Amritsari_Kulcha_served_with_chhole.jpg",
     "photographer": "Ravi Dwivedi",
@@ -163,6 +181,7 @@
   },
   {
     "id": "keema-puff",
+    "title": "Pirozhki - Puff Pastry with Meat",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Pirozhki_-_Puff_Pastry_with_Meat.JPG/1280px-Pirozhki_-_Puff_Pastry_with_Meat.JPG",
     "page_url": "https://commons.wikimedia.org/wiki/File:Pirozhki_-_Puff_Pastry_with_Meat.JPG",
     "photographer": "Off-shell",
@@ -172,6 +191,7 @@
   },
   {
     "id": "egg-bun",
+    "title": "Brioche bun egg breakfast sandwich with salad",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Brioche_bun_egg_breakfast_sandwich_with_salad.jpg/1280px-Brioche_bun_egg_breakfast_sandwich_with_salad.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Brioche_bun_egg_breakfast_sandwich_with_salad.jpg",
     "photographer": "Thegreatmutata",
@@ -181,6 +201,7 @@
   },
   {
     "id": "pinni",
+    "title": "Pinni",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Pinni.jpg/1280px-Pinni.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Pinni.jpg",
     "photographer": "Cookingwithsapana",
@@ -190,6 +211,7 @@
   },
   {
     "id": "kesari",
+    "title": "Rava Kesari garnished with roasted dry fruits",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Rava_Kesari_garnished_with_roasted_dry_fruits.jpg/1280px-Rava_Kesari_garnished_with_roasted_dry_fruits.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Rava_Kesari_garnished_with_roasted_dry_fruits.jpg",
     "photographer": "Pooja Kabirdas",
@@ -199,6 +221,7 @@
   },
   {
     "id": "date-walnut",
+    "title": "-2010-01-31 Date and Walnut cake, Trimingham, Norfolk",
     "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/-2010-01-31_Date_and_Walnut_cake%2C_Trimingham%2C_Norfolk.JPG/1280px--2010-01-31_Date_and_Walnut_cake%2C_Trimingham%2C_Norfolk.JPG",
     "page_url": "https://commons.wikimedia.org/wiki/File:-2010-01-31_Date_and_Walnut_cake,_Trimingham,_Norfolk.JPG",
     "photographer": "Kolforn",
@@ -208,11 +231,12 @@
   },
   {
     "id": "kulfi-affogato",
-    "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Affogato.JPG/1280px-Affogato.JPG",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Affogato.JPG",
-    "photographer": "VR38DETT",
-    "licence": "Public domain",
-    "licence_url": "https://commons.wikimedia.org/wiki/Commons:Licensing#Material_in_the_public_domain",
-    "note": "Affogato (espresso over ice cream). Not specifically malai kulfi with pistachio."
+    "title": "Kulfi 3",
+    "direct_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Kulfi_3.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Kulfi_3.jpg",
+    "photographer": "Gaurav Dhwaj Khadka",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Malai kulfi on a stick. The espresso pour is not shown."
   }
 ]

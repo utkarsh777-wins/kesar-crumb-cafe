@@ -80,7 +80,6 @@ img, svg { max-width: 100%; }
   padding: 0.4rem 1rem;
 }
 .shell { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
-main .shell { padding-inline-end: 3.6rem; }
 .topbar {
   position: sticky;
   top: 0;
@@ -409,8 +408,12 @@ legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.6rem; }
   display: grid;
   justify-items: end;
   gap: 0.6rem;
-  width: min(400px, calc(100vw - 2rem));
+  width: auto;
+  pointer-events: none;
 }
+.chat-dock.is-open { width: min(400px, calc(100vw - 2rem)); }
+.chat-launcher,
+.chat-panel { pointer-events: auto; }
 .chat-dock.is-open .chat-launcher { display: none; }
 .chat-launcher {
   background: var(--saffron);
@@ -481,6 +484,7 @@ legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.6rem; }
 .sample-map { min-height: 180px; display: grid; align-content: center; }
 @media (max-width: 640px) {
   main { padding-bottom: 5.5rem; }
+  main .shell { padding-inline-end: 3.6rem; }
   .chat-launcher {
     position: relative;
     width: 3.25rem;
@@ -630,14 +634,14 @@ legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.6rem; }
 }
 .chai-saucer {
   position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
-  height: 20px;
+  left: 24px;
+  right: 24px;
+  bottom: 20px;
+  height: 22px;
   border: 2px solid #241910;
   border-radius: 50%;
-  background: linear-gradient(#fbf7f1, #e8dfd2);
-  transform: rotateX(70deg) translateZ(-8px);
+  background: radial-gradient(ellipse at 50% 38%, #fffaf3 0 30%, #e7dccb 78%);
+  box-shadow: 0 7px 0 rgba(36, 25, 16, 0.08);
 }
 @media (min-width: 901px) {
   .chai-stage { display: grid; }

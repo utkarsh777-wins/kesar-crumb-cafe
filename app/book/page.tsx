@@ -9,7 +9,6 @@ export default function BookPage() {
   return (
     <section className="shell block">
       <div className="section-head">
-        <p className="eyebrow">Book a table</p>
         <h1>Book a table.</h1>
         <p className="lede">
           You keep the table for {cafe.service.seatingMinutes} minutes, and we hold it for {cafe.service.holdMinutes} after

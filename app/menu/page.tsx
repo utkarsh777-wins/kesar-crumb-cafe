@@ -15,14 +15,17 @@ export default function MenuPage() {
       <MenuBrowser menu={cafe.menu} />
       <section className="photo-credits" aria-labelledby="photo-credits-heading">
         <h2 id="photo-credits-heading">Photo credits</h2>
-        <p>The photos are representative stock images from Wikimedia Commons, not the café&apos;s own dishes.</p>
+        <p>
+          The photos are representative stock images from Wikimedia Commons, not the café&apos;s own dishes. Each image was
+          centre-cropped and converted to 800×600 WebP from the original.
+        </p>
         <ul className="plain-list">
           {cafe.menu.map((item) => {
             const photo = menuPhoto(item.id);
             if (!photo) return null;
             return (
               <li key={item.id}>
-                {item.name}. {photo.photographer}. <a href={photo.page_url}>Wikimedia Commons</a>.{" "}
+                {item.name}. {photo.title}, {photo.photographer}. <a href={photo.page_url}>Wikimedia Commons</a>.{" "}
                 <a href={photo.licence_url}>{photo.licence}</a>. {photo.note}
               </li>
             );

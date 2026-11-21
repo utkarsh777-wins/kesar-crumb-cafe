@@ -2,6 +2,7 @@ import photos from "../content/menu-photos.json";
 
 export type MenuPhoto = {
   id: string;
+  title: string;
   direct_url: string;
   page_url: string;
   photographer: string;
