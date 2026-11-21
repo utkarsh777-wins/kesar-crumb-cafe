@@ -12,10 +12,8 @@ export default function BookPage() {
         <p className="eyebrow">Book a table</p>
         <h1>Book a table.</h1>
         <p className="lede">
-          {cafe.service.seats} seats on {cafe.location.road} in {cafe.location.city}. You keep the table for{" "}
-          {cafe.service.seatingMinutes} minutes, and we hold it for {cafe.service.holdMinutes} after the time you pick.{" "}
-          {"We're closed on "}
-          {cafe.service.closedDay}s.
+          You keep the table for {cafe.service.seatingMinutes} minutes, and we hold it for {cafe.service.holdMinutes} after
+          the time you pick. Parties of up to {cafe.service.maxParty}. We&apos;re closed on {cafe.service.closedDay}s.
         </p>
       </div>
       <Suspense fallback={<p>Opening the times…</p>}>

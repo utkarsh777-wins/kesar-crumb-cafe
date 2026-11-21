@@ -183,7 +183,13 @@ export function ChatWidget() {
         </section>
       )}
       <button type="button" className={`chat-launcher lang-${language}`} lang={language} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-        {open ? CLOSE[language] : LAUNCH[language]}
+        <svg className="launcher-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M5 4.75h14A2.25 2.25 0 0 1 21.25 7v8A2.25 2.25 0 0 1 19 17.25H9.1L5.2 20.4a.75.75 0 0 1-1.2-.6v-2.55H5A2.25 2.25 0 0 1 2.75 15V7A2.25 2.25 0 0 1 5 4.75z"
+          />
+        </svg>
+        <span className="launcher-label">{open ? CLOSE[language] : LAUNCH[language]}</span>
       </button>
     </div>
   );

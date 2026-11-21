@@ -1,7 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ChaiCup } from "@/components/ChaiCup";
 import { BunArt } from "@/components/Marks";
 import { OpenTicket } from "@/components/OpenTicket";
 import { cafe, rupees } from "@/lib/content";
+import { dishPhotoAlt } from "@/lib/menu-photos";
 
 export default function HomePage() {
   const signatures = cafe.menu.filter((item) => item.signature).slice(0, 4);
@@ -27,6 +30,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hero-side">
+          <ChaiCup />
           <BunArt />
           <OpenTicket />
         </div>
@@ -46,6 +50,9 @@ export default function HomePage() {
         <div className="signature-grid">
           {signatures.map((item) => (
             <article key={item.id} className="signature">
+              <div className="dish-photo">
+                <Image src={`/menu/${item.id}.webp`} alt={dishPhotoAlt(item.name, item.id)} width={800} height={600} loading="lazy" />
+              </div>
               <p className="price">{rupees(item.price)}</p>
               <h3>{item.name}</h3>
               <p>{item.description}</p>
@@ -59,11 +66,9 @@ export default function HomePage() {
           <h2>
             {cafe.service.seats} seats, one communal table, {cafe.service.closedDay}s off.
           </h2>
-          <p>{cafe.story.en}</p>
-          <p>
-            You have the table for {cafe.service.seatingMinutes} minutes. We hold it for {cafe.service.holdMinutes} minutes
-            after the time you pick.
-          </p>
+          <Link className="button" href="/book">
+            Book a table
+          </Link>
         </div>
         <ul className="facts">
           <li>
@@ -83,18 +88,6 @@ export default function HomePage() {
             <span>minutes at the table</span>
           </li>
         </ul>
-      </section>
-      <section className="band">
-        <div className="shell band-inner">
-          <div>
-            <p className="eyebrow">Book a table</p>
-            <h2>Hold a table without calling through the lunch rush.</h2>
-            <p>Pick a day we’re open, a half-hour seating, and a party of up to {cafe.service.maxParty}. The chat can start it for you.</p>
-          </div>
-          <Link className="button" href="/book">
-            See seatings
-          </Link>
-        </div>
       </section>
     </>
   );
