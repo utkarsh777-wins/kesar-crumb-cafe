@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { categories, dishName, rupees, type MenuItem } from "@/lib/content";
+import { dishPhotoAlt } from "@/lib/menu-photos";
 import { askAboutDish } from "./ChatWidget";
 
 const DIET: Record<MenuItem["diet"], string> = {
@@ -51,6 +53,9 @@ export function MenuBrowser({ menu }: { menu: MenuItem[] }) {
         <div className="menu-list">
           {dishes.map((item) => (
             <article key={item.id} className="dish">
+              <div className="dish-photo">
+                <Image src={`/menu/${item.id}.webp`} alt={dishPhotoAlt(item.name, item.id)} width={800} height={600} loading="lazy" />
+              </div>
               <header>
                 <h2>{item.name}</h2>
                 <span className="leader" aria-hidden="true" />

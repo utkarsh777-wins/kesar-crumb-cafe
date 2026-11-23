@@ -296,18 +296,18 @@
       "signature": true
     },
     {
-      "id": "sweet-lassi",
-      "name": "Sweet Lassi",
-      "nameHi": "मीठी लस्सी",
-      "namePa": "ਮਿੱਠੀ ਲੱਸੀ",
-      "price": 60,
+      "id": "kahwa",
+      "name": "Kashmiri Kahwa",
+      "nameHi": "कश्मीरी कहवा",
+      "namePa": "ਕਸ਼ਮੀਰੀ ਕਹਵਾ",
+      "price": 70,
       "category": "Chai",
-      "description": "Yogurt, cold milk, and sugar.",
-      "descriptionHi": "दही, ठंडा दूध, और चीनी।",
-      "descriptionPa": "ਦਹੀਂ, ਠੰਡਾ ਦੁੱਧ, ਅਤੇ ਖੰਡ।",
+      "description": "Saffron, rose, and cinnamon. No milk. Nuts only if you ask.",
+      "descriptionHi": "केसर, गुलाब, और दालचीनी। दूध नहीं। मेवे चाहिए तो बता दें।",
+      "descriptionPa": "ਕੇਸਰ, ਗੁਲਾਬ, ਅਤੇ ਦਾਲਚੀਨੀ। ਦੁੱਧ ਨਹੀਂ। ਮੇਵੇ ਚਾਹੀਦੇ ਹੋਣ ਤਾਂ ਦੱਸ ਦਿਓ।",
       "diet": "vegetarian",
-      "tags": ["punjabi", "lassi", "cold"],
-      "allergens": ["dairy"]
+      "tags": ["saffron", "tea", "vegan"],
+      "allergens": []
     },
     {
       "id": "mango-shake",
@@ -324,18 +324,18 @@
       "allergens": ["dairy"]
     },
     {
-      "id": "kahwa",
-      "name": "Kashmiri Kahwa",
-      "nameHi": "कश्मीरी कहवा",
-      "namePa": "ਕਸ਼ਮੀਰੀ ਕਹਵਾ",
-      "price": 70,
-      "category": "Chai",
-      "description": "Saffron, rose, and cinnamon. No milk. Nuts only if you ask.",
-      "descriptionHi": "केसर, गुलाब, और दालचीनी। दूध नहीं। मेवे चाहिए तो बता दें।",
-      "descriptionPa": "ਕੇਸਰ, ਗੁਲਾਬ, ਅਤੇ ਦਾਲਚੀਨੀ। ਦੁੱਧ ਨਹੀਂ। ਮੇਵੇ ਚਾਹੀਦੇ ਹੋਣ ਤਾਂ ਦੱਸ ਦਿਓ।",
+      "id": "sweet-lassi",
+      "name": "Sweet Lassi",
+      "nameHi": "मीठी लस्सी",
+      "namePa": "ਮਿੱਠੀ ਲੱਸੀ",
+      "price": 60,
+      "category": "Shakes",
+      "description": "Yogurt, cold milk, and sugar.",
+      "descriptionHi": "दही, ठंडा दूध, और चीनी।",
+      "descriptionPa": "ਦਹੀਂ, ਠੰਡਾ ਦੁੱਧ, ਅਤੇ ਖੰਡ।",
       "diet": "vegetarian",
-      "tags": ["saffron", "tea", "vegan"],
-      "allergens": []
+      "tags": ["punjabi", "lassi", "cold"],
+      "allergens": ["dairy"]
     },
     {
       "id": "veg-maggi",

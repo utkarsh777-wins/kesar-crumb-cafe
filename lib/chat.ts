@@ -145,6 +145,8 @@ export function reply(
   }
 
   const scored = scoreMenu(lower, source.menu);
+  const named = pickNamedItem(scored, lower);
+  if (named) return describe(language, named);
   const asksForSaffron = /^(?:saffron|kesar|केसर|ਕੇਸਰ)[\s?.!।]*$/i.test(text.trim());
   if (
     asksForSaffron ||
@@ -437,8 +439,43 @@ function describe(language: Language, item: MenuItem): CounterReply {
 
 const STOP = new Set(["the", "and", "for", "with", "you", "your", "how", "much", "what", "whats", "does", "tell", "about", "please", "this", "that", "from", "have", "any", "not"]);
 
+// Words that also trigger the sweet/spicy/saffron recommendation. A dish name
+// still wins when the question names it with some other token, such as "lassi".
+const CATEGORY_WORDS = new Set([
+  "sweet",
+  "spicy",
+  "saffron",
+  "kesar",
+  "dessert",
+  "recommend",
+  "signature",
+  "popular",
+  "मीठ",
+  "मीठी",
+  "तीख",
+  "ਮਿੱਠ",
+  "ਤਿੱਖ",
+  "केसर",
+  "ਕੇਸਰ",
+]);
+
+function queryWords(lower: string): string[] {
+  return lower.split(/[^\p{L}\p{M}\p{N}]+/u).filter((word) => word.length > 2 && !STOP.has(word));
+}
+
+function pickNamedItem(scored: { item: MenuItem; score: number }[], lower: string): MenuItem | null {
+  const words = queryWords(lower);
+  for (const entry of scored) {
+    if (entry.score < 3) continue;
+    const name = `${entry.item.name} ${entry.item.nameHi} ${entry.item.namePa}`.toLowerCase();
+    const named = words.some((word) => name.includes(word) && !CATEGORY_WORDS.has(word));
+    if (named) return entry.item;
+  }
+  return null;
+}
+
 function scoreMenu(lower: string, menu: MenuItem[]): { item: MenuItem; score: number }[] {
-  const words = lower.split(/[^\p{L}\p{M}\p{N}]+/u).filter((word) => word.length > 2 && !STOP.has(word));
+  const words = queryWords(lower);
   return menu
     .map((item) => {
       const name = `${item.name} ${item.nameHi} ${item.namePa}`.toLowerCase();

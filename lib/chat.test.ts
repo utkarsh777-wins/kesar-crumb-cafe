@@ -245,3 +245,22 @@ describe("chai and masala chai intent", () => {
   });
 });
 
+describe("named item prices", () => {
+  it("prices sweet lassi instead of the sweet-menu list", () => {
+    const result = answer("How much is sweet lassi?");
+    expect(result.language).toBe("en");
+    expect(result.text).toContain("Sweet Lassi");
+    expect(result.text).toContain("₹60");
+    expect(result.text).not.toContain("Saffron Crumb Bun");
+    expect(pricesAreGrounded(result.text, menuPrices())).toBe(true);
+  });
+
+  it("prices a mango shake by name", () => {
+    const result = answer("How much is mango shake?");
+    expect(result.text).toContain("Mango Shake");
+    expect(result.text).toContain("₹70");
+    expect(result.text).not.toContain("Sweet Lassi");
+    expect(pricesAreGrounded(result.text, menuPrices())).toBe(true);
+  });
+});
+

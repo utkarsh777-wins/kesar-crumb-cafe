@@ -3,12 +3,10 @@
 import { useLanguage } from "@/lib/use-language";
 import type { Cafe } from "@/lib/content";
 import { weekHours, visitHeading, VISIT_TIP_KEYS } from "@/lib/content";
-import { whatsAppHref, publicWhatsAppNumber } from "@/lib/whatsapp";
 import { VisitMap } from "./VisitMap";
 
 export function VisitDetails({ cafe }: { cafe: Cafe }) {
   const language = useLanguage();
-  const whatsapp = whatsAppHref(publicWhatsAppNumber(), `Hello ${cafe.name}`);
 
   const eyebrow = cafe.notes.visitEyebrow[language];
   const heading = visitHeading(cafe, language);
@@ -45,21 +43,6 @@ export function VisitDetails({ cafe }: { cafe: Cafe }) {
               <li key={key}>{cafe.notes[key][language]}</li>
             ))}
           </ul>
-          <p>
-            {cafe.contact.phoneTel ? (
-              <a href={`tel:${cafe.contact.phoneTel}`}>{cafe.contact.phoneDisplay}</a>
-            ) : (
-              <span>{cafe.contact.phoneDisplay}</span>
-            )}
-            <span aria-hidden="true"> · </span>
-            <a href={`mailto:${cafe.contact.email}`}>{cafe.contact.email}</a>
-            {whatsapp && (
-              <>
-                <span aria-hidden="true"> · </span>
-                <a href={whatsapp}>WhatsApp</a>
-              </>
-            )}
-          </p>
         </div>
         <VisitMap cafe={cafe} />
       </div>
