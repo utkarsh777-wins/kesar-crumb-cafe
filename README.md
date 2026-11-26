@@ -89,3 +89,9 @@ Edit `content/cafe.json`. That file holds the name, address, hours, floor, notes
 ## Counter
 
 The chat widget can be switched to English, हिन्दी, or ਪੰਜਾਬੀ. A message in Devanagari or Gurmukhi selects that language on its own. Hindi and Punjabi use Noto Sans.
+
+## Disclaimer
+
+This website is a conceptual demonstration project developed for portfolio and educational purposes. It does not represent an actual operating business, and any displayed services, products, pricing, or business information are illustrative only.
+
+Third-party assets, fonts, and libraries remain subject to their respective licenses.
